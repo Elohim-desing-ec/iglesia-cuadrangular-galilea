@@ -3,7 +3,7 @@
 Sitio oficial de la Iglesia Cuadrangular Galilea (Milagro, Guayas, Ecuador): **https://iglesiacuadrangulargalilea.org**
 
 Es una web estática (HTML, CSS y JavaScript, sin frameworks), publicada con **GitHub Pages** desde el repositorio
-`Elohim-desing-ec/iglesia-cuadrangular-galilea` (rama `main`). Los formularios guardan en **Supabase**, y las
+`Elohim-desing-ec/iglesia-cuadrangular-galilea` (rama `main`). Las
 ofrendas en línea se cobran con **PayPhone**.
 
 ---
@@ -18,11 +18,10 @@ ofrendas en línea se cobran con **PayPhone**.
 | Horarios | `horarios.html` | Servicios de la semana y próximos eventos |
 | Eventos | `eventos.html` | Próximo evento con cuenta regresiva, anuncios (pósters), agenda, series de prédicas, eventos realizados |
 | Ministerios | `ministerios.html` | Todos los ministerios |
-| ↳ Jóvenes, Damas, Caballeros, Escuela Bíblica, Células, Alabanza, Misiones | `juventud.html`, `damas.html`, `caballeros.html`, `escuela-biblica.html`, `celulas.html`, `alabanza.html`, `misiones.html` | Página de cada ministerio (estilo editorial oscuro) |
+| ↳ Jóvenes, Damas, Caballeros, Escuela Bíblica, Células, Misiones | `juventud.html`, `damas.html`, `caballeros.html`, `escuela-biblica.html`, `celulas.html`, `misiones.html` | Página de cada ministerio (estilo editorial oscuro) |
 | Grupos | `grupos.html` | Células hogares, damas, caballeros, parejas y escuela bíblica |
 | Ubicación | `ubicacion.html` | Templo en el globo 3D, fotos del templo, mapa de las 8 células hogares, ayuda por WhatsApp |
 | Prédicas | `predicas.html` | Cuenta regresiva y transmisión en vivo, cultos anteriores (se agregan solos), videos de danza |
-| ↳ Testimonios | `testimonios.html` | Muro de testimonios con filtros y formulario para compartir |
 | Contacto | `contacto.html` | Datos de contacto, redes, mapa, formulario, preguntas frecuentes |
 | Ofrendas | `ofrendas.html` | Ofrenda en línea con PayPhone, cuentas bancarias, impacto |
 | Ofrenda confirmada | `ofrenda-confirmada.html` | Página a la que vuelve PayPhone después del pago |
@@ -30,7 +29,7 @@ ofrendas en línea se cobran con **PayPhone**.
 | Error 404 | `404.html` | Página no encontrada |
 
 El menú (arriba) y el pie de página se repiten en todas las páginas: **si agregas una página o un enlace, cámbialo en
-los 23 archivos `.html`**.
+los 21 archivos `.html`**.
 
 ---
 
@@ -75,18 +74,17 @@ los 23 archivos `.html`**.
 - **Menú del celular:** opciones grandes con número (01, 02…), líneas que se dibujan al abrir y submenús con una línea azul.
 
 En `css/style.css` los bloques más nuevos están al final y mandan sobre los anteriores: "PALETA MIDNIGHT BLUE",
-"EL DISEÑO NUEVO EN TODAS LAS PÁGINAS", "MENÚ DEL CELULAR", "CONTACTO", "PRÉDICAS", "TESTIMONIOS".
+"EL DISEÑO NUEVO EN TODAS LAS PÁGINAS", "MENÚ DEL CELULAR", "CONTACTO", "PRÉDICAS", "HORARIOS".
 
 ---
 
 ## Base de datos (Supabase)
 
-Proyecto **Web-Galilea** (`vmujhqeswldmsonoozps`, región us-west-2) en la organización **Elohim-desing-ec's Org**
-(plan Pro). La web usa la clave **publicable**, que es pública. Las reglas de seguridad (RLS) hacen que los visitantes
-solo puedan hacer lo indicado abajo.
+La suscripción se canceló en diciembre de 2026 y la sección de testimonios se quitó. Lo único que todavía apunta a
+Supabase son los formularios de `contacto.html` e `ingles.html` (tabla `mensajes_contacto`, `SUPABASE_URL` en
+`js/script.js`): **hoy no envían** y muestran el aviso de error. Hay que conectarlos a otro servicio.
 
-| Tabla | La usa | Qué pueden hacer los visitantes |
-|---|---|---|
+---|---|---|
 | `mensajes_contacto` | Formularios de Contacto e Inglés | Solo enviar (nadie de afuera puede leer los mensajes) |
 | `testimonios_web` | `testimonios.html` | Enviar y leer los testimonios con `aprobado` marcado |
 | `testimonios` | — (antigua, con testimonios de ejemplo) | La web ya no la usa; se puede borrar |
@@ -123,7 +121,7 @@ solo puedan hacer lo indicado abajo.
 | Agregar un evento | `eventos.html`: copia una `.event-card` y cambia fotos, textos, `data-inicio` y `data-fin` |
 | Agregar un póster de anuncio | Imagen en `fotos/anuncios/` (nombre sin espacios) y una tarjeta en la sección Anuncios con su `data-fin` |
 | Cambiar el horario del culto en vivo | `LIVE_SCHEDULE` en `js/script.js` |
-| Cambiar teléfonos, correos o redes | Contacto, Inglés, pie de página (23 páginas) y los datos para Google en `index.html` |
+| Cambiar teléfonos, correos o redes | Contacto, Inglés, pie de página (21 páginas) y los datos para Google en `index.html` |
 | Agregar una célula al mapa | `ubicacion.html`: copia una `.cell-card` con su `data-lat` y `data-lng` |
 | Cambiar respuestas del asistente | `DATOS` y `TEMAS` en `js/asistente.js` |
 | Cambiar la cuenta de PayPhone | `js/payphone.js` (el token se pega desde el editor web de GitHub) |
@@ -146,10 +144,10 @@ todas las páginas. Así los visitantes no se quedan con la versión vieja guard
 
 ## Pendientes
 
+- **Formulario de contacto:** no envía desde que se canceló Supabase (ver Base de datos).
 - **Activar la actualización automática de Prédicas:** la cuenta de GitHub necesita el permiso `workflow`
   (`gh auth refresh -h github.com -s workflow`). Después hay que subir `.github/workflows/predicas.yml`. Mientras
   tanto, `data/predicas.json` solo se actualiza a mano, ejecutando `.github/scripts/predicas.py`.
 - **Boletín:** el formulario "Suscríbete a nuestro boletín" todavía es de muestra y no guarda los correos.
-- **Tabla `testimonios` antigua:** se puede borrar en Supabase; la web usa `testimonios_web`.
 - **Fotos sin uso:** las de `_material/imagenes-sin-uso/` siguen subidas en GitHub. Se pueden borrar del repositorio si
   ya no se necesitan.

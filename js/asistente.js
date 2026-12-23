@@ -14,11 +14,19 @@
     youtube: 'https://youtube.com/@iglesiacuadrangulargalilea2571',
     // misma lista que eventos.html; los eventos pasados se ocultan solos
     eventos: [
-      {titulo: 'Vigilia: Familias en la Brecha', cuando: 'Viernes 23 de octubre · 9:00 PM', lugar: 'Templo Galilea', fin: '2026-10-24T03:00:00-05:00'},
-      {titulo: 'Concentración y Bautismo · Zona 5', cuando: 'Sábado 31 de octubre · 10:00 AM', lugar: 'Iglesia Cuadrangular Betel, Recinto Maravilla 2', fin: '2026-10-31T15:00:00-05:00'},
-      {titulo: 'Culto Dominical y Santa Cena', cuando: 'Domingo 1 de noviembre · 10:00 AM', lugar: 'Templo Galilea', fin: '2026-11-01T13:00:00-05:00'},
+      {titulo: 'Anhelo Glorioso (servicio especial de Navidad)', cuando: 'Miércoles 23 de diciembre · 7:30 PM', lugar: 'En vivo por YouTube', fin: '2026-12-23T22:00:00-05:00'},
+      {titulo: 'Especial de Navidad', cuando: 'Sábado 26 de diciembre · 7:30 PM', lugar: 'Templo Galilea', fin: '2026-12-26T22:00:00-05:00'},
+      {titulo: 'Culto de Oración y Petición', cuando: 'Lunes 28 de diciembre · 7:30 PM', lugar: 'Templo Galilea', fin: '2026-12-28T22:00:00-05:00'},
+      {titulo: 'Santa Cena', cuando: 'Domingo 3 de enero de 2027 · 10:00 AM', lugar: 'Templo Galilea', fin: '2027-01-03T13:00:00-05:00'},
+      {titulo: 'Tiempo de Ayuno', cuando: 'Domingo 3 de enero de 2027 · 1:00 PM', lugar: 'Templo Galilea', fin: '2027-01-03T16:00:00-05:00'},
+      {titulo: 'Culto de Damas', cuando: 'Martes 5 de enero de 2027 · 7:30 PM', lugar: 'Templo Galilea', fin: '2027-01-05T22:00:00-05:00'},
+      {titulo: 'Estudio Bíblico', cuando: 'Miércoles 6 de enero de 2027 · 7:30 PM', lugar: 'Templo Galilea', fin: '2027-01-06T22:00:00-05:00'},
+      {titulo: 'Células Hogares', cuando: 'Viernes 8 de enero de 2027 · 7:30 PM', lugar: 'Casas de hermanos en Milagro', fin: '2027-01-08T22:00:00-05:00'},
+      {titulo: 'Culto de Caballeros', cuando: 'Martes 12 de enero de 2027 · 7:30 PM', lugar: 'Templo Galilea', fin: '2027-01-12T22:00:00-05:00'},
       {titulo: 'Podcast Galilea', cuando: 'Diciembre 2026 (fecha por confirmar)', lugar: 'Transmisión en YouTube', fin: '2026-12-31T23:59:00-05:00'},
-      {titulo: 'Viaje Misionero', cuando: 'Diciembre 2026 (fechas por confirmar)', lugar: 'Por anunciar', fin: '2026-12-31T23:59:00-05:00'},
+      {titulo: 'Vigilia: Familias en la Brecha', cuando: 'Próximamente', lugar: 'Templo Galilea', fin: null},
+      {titulo: 'Semana Santa 2027', cuando: 'Próximamente', lugar: 'Templo Galilea', fin: null},
+      {titulo: 'Viaje Misionero', cuando: 'Próximamente', lugar: 'Por anunciar', fin: null},
       {titulo: 'Culto de Niños', cuando: 'Próximamente', lugar: 'Templo Galilea', fin: null},
     ],
     // versículos de ánimo (el texto se toma de la Biblia incluida)

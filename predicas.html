@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://vmujhqeswldmsonoozps.supabase.co https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Prédicas | Iglesia Cuadrangular Galilea</title>
 <meta name="description" content="Mira y escucha las prédicas más recientes de Iglesia Cuadrangular Galilea.">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="css/fonts.css?v=20261109j">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
 <script src="js/navidad.js?v=20261130a"></script>
-<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/style.css?v=20261223e">
 </head>
 <body>
 
@@ -60,19 +60,12 @@
             <li><a href="caballeros.html"><i class="fa-solid fa-person"></i><span><strong>Caballeros</strong></span></a></li>
             <li><a href="escuela-biblica.html"><i class="fa-solid fa-book-bible"></i><span><strong>Escuela Bíblica</strong></span></a></li>
             <li><a href="celulas.html"><i class="fa-solid fa-people-roof"></i><span><strong>Células Hogares</strong></span></a></li>
-            <li><a href="alabanza.html"><i class="fa-solid fa-music"></i><span><strong>Alabanza</strong></span></a></li>
             <li><a href="misiones.html"><i class="fa-solid fa-earth-americas"></i><span><strong>Misiones</strong></span></a></li>
             <li class="dropdown-all"><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span>Ver todos los ministerios</span></a></li>
           </ul>
         </li>
         <li><a href="ubicacion.html">Ubicación</a></li>
-        <li class="has-dropdown">
-          <a href="predicas.html" class="dropdown-toggle active" aria-haspopup="true" aria-expanded="false">Prédicas <i class="fa-solid fa-chevron-down"></i></a>
-          <ul class="dropdown">
-            <li><a href="testimonios.html"><i class="fa-solid fa-hand-holding-heart"></i><span><strong>Testimonios</strong><small>Lo que Dios ha hecho en nuestras vidas</small></span></a></li>
-            <li class="dropdown-all"><a href="predicas.html"><i class="fa-solid fa-play"></i><span>Ver todas las prédicas</span></a></li>
-          </ul>
-        </li>
+        <li><a href="predicas.html" class="active">Prédicas</a></li>
         <li><a href="contacto.html">Contacto</a></li>
         <li class="nav-give"><a href="ofrendas.html"><i class="fa-solid fa-hand-holding-heart"></i> Ofrendar</a></li>
       </ul>
@@ -86,46 +79,74 @@
 </header>
 
 <!-- ===== PAGE BANNER ===== -->
-<section class="pr-hero">
-  <span class="pr-beam" aria-hidden="true"></span>
-  <span class="pr-glow" aria-hidden="true"></span>
-  <span class="pr-word" aria-hidden="true">Palabra</span>
-  <div class="container pr-grid">
-    <div class="pr-copy">
-      <div class="eyebrow"><span class="live-dot"></span>Prédicas</div>
-      <h1>Palabra que <em>transforma</em></h1>
-      <p class="pr-sub">Mensajes de la Palabra para tu vida, cada semana.</p>
-      <div class="pr-facts"><span><i class="fa-solid fa-tower-broadcast"></i> En vivo · Domingo 10:00 AM</span><span><i class="fa-brands fa-youtube"></i> YouTube</span></div>
-      <div class="pr-actions">
-        <a href="#envivo" class="btn btn-accent"><i class="fa-solid fa-tower-broadcast"></i> Ver en vivo</a>
-        <a href="#predicas" class="btn btn-outline"><i class="fa-solid fa-play"></i> Prédicas anteriores</a>
-      </div>
+<!-- Portada: foto en un marco redondeado, título grande y una tarjeta de vidrio con la próxima transmisión
+     (la llena js/script.js con LIVE_SCHEDULE y LIVE_SPECIALS). -->
+<section class="px-hero">
+  <div class="px-frame">
+    <img class="px-photo" src="fotos/portada/v2-predicas.jpg" alt="Pastor de Iglesia Cuadrangular Galilea en el púlpito" width="1400" height="933" fetchpriority="high">
+    <div class="px-copy">
       <div class="breadcrumb">
         <a href="index.html">Inicio</a>
         <i class="fa-solid fa-chevron-right"></i>
         <span>Prédicas</span>
       </div>
+      <h1>Palabra que transforma</h1>
+      <div class="px-actions">
+        <a href="#envivo" class="px-btn">Ver en vivo</a>
+        <a href="#predicas" class="px-link">Prédicas anteriores <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
     </div>
-    <a class="pr-player" href="#predicas" aria-label="Ver prédicas anteriores">
-      <span class="pr-ghost pr-ghost-1" aria-hidden="true"></span>
-      <span class="pr-ghost pr-ghost-2" aria-hidden="true"></span>
-      <span class="pr-screen">
-        <img src="fotos/portada/v2-predicas.jpg" alt="">
-        <span class="pr-live"><span class="live-dot"></span> En vivo · Domingo 10:00 AM</span>
-        <span class="pr-hd">HD</span>
-        <span class="pr-play"><i class="fa-solid fa-play"></i></span>
-        <span class="pr-lower"><small>Prédica dominical</small><b>Iglesia Cuadrangular Galilea</b></span>
+    <a class="px-live" id="coverLive" href="#envivo">
+      <img data-cl="img" src="fotos/portada/iglesia.jpg" alt="">
+      <span class="px-live-txt">
+        <small><span class="live-dot"></span> <span data-cl="label">Próxima transmisión</span></small>
+        <strong data-cl="title">Culto Dominical</strong>
+        <span data-cl="time">Domingo · 10:00 AM</span>
       </span>
-      <span class="pr-bar">
-        <i class="fa-solid fa-play"></i>
-        <span class="pr-track"><span></span></span>
-        <span class="pr-time">LIVE</span>
-        <i class="fa-solid fa-volume-high"></i>
-        <i class="fa-solid fa-expand"></i>
-      </span>
+      <span class="px-live-btn">Ver</span>
     </a>
   </div>
-  <p class="pr-verse"><i class="fa-solid fa-quote-left"></i> Porque la palabra de Dios es viva y eficaz <b>Hebreos 4:12</b></p>
+</section>
+
+<!-- ===== FILA DE TARJETAS ALTAS ===== -->
+<section class="px-explore">
+  <div class="container">
+    <div class="px-head reveal">
+      <h2>La Palabra, <span>donde estés</span></h2>
+      <div class="px-arrows">
+        <button type="button" class="reel-btn" data-dir="-1" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="reel-btn" data-dir="1" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="px-row reveal" data-tall-row>
+      <a class="px-card" href="#envivo">
+        <img src="fotos/portada/iglesia.jpg" alt="" loading="lazy">
+        <span class="px-card-txt"><strong>En vivo</strong><small>Domingos · 10:00 AM</small></span>
+        <span class="px-card-go" aria-hidden="true"><i class="fa-solid fa-tower-broadcast"></i></span>
+      </a>
+      <a class="px-card" href="#predicas">
+        <img src="fotos/caballeros/grande/07.jpg" alt="" loading="lazy">
+        <span class="px-card-txt"><strong>Cultos domini&shy;cales</strong><small>Vuelve a ver cada mensaje</small></span>
+        <span class="px-card-go" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+      </a>
+      <a class="px-card" href="#danza">
+        <img src="fotos/portada/v2-alabanza.jpg" alt="" loading="lazy">
+        <span class="px-card-txt"><strong>Danza y adoración</strong><small>Adoración en movimiento</small></span>
+        <span class="px-card-go" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+      </a>
+      <a class="px-card" href="horarios.html">
+        <img src="fotos/portada/v2-inicio-6.jpg" alt="" loading="lazy">
+        <span class="px-card-txt"><strong>Estudio bíblico</strong><small>Miércoles · 7:30 PM</small></span>
+        <span class="px-card-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class="px-card" href="escuela-biblica.html">
+        <img src="fotos/escuela-biblica/grande/01.jpg" alt="" loading="lazy">
+        <span class="px-card-txt"><strong>Escuela bíblica</strong><small>Para todas las edades</small></span>
+        <span class="px-card-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+    <p class="pr-verse"><i class="fa-solid fa-quote-left"></i> Porque la palabra de Dios es viva y eficaz <b>Hebreos 4:12</b></p>
+  </div>
 </section>
 
 <!-- ===== EN VIVO ===== -->
@@ -139,11 +160,11 @@
 
     <!-- Cuenta regresiva semanal al próximo domingo 10:00 AM (hora de Ecuador). Durante el culto
          (domingo 10:00 AM - 12:30 PM) se muestra el reproductor en vivo; el resto de la semana, la cuenta regresiva.
-         Para cambiar el día u hora, edita LIVE_SCHEDULE en js/script.js. -->
+         Para cambiar el día u hora, edita LIVE_SCHEDULE en js/script.js; los cultos especiales van en LIVE_SPECIALS. -->
     <div class="next-event live-countdown reveal" id="liveCountdown">
       <div class="next-event-info">
         <span class="next-badge"><span class="live-dot"></span> <span data-live="badge">Próxima transmisión</span></span>
-        <h3>Culto Dominical en vivo</h3>
+        <h3 data-live="title">Culto Dominical en vivo</h3>
         <div class="event-meta">
           <span><i class="fa-solid fa-calendar-day"></i> <span data-live="when">Domingo · 10:00 AM</span></span>
           <span><i class="fa-brands fa-youtube"></i> En nuestro canal de YouTube y aquí mismo</span>
@@ -345,7 +366,6 @@
           <li><a href="ubicacion.html">Ubicación</a></li>
           <li><a href="eventos.html">Eventos</a></li>
           <li><a href="predicas.html">Prédicas</a></li>
-          <li><a href="testimonios.html">Testimonios</a></li>
         </ul>
       </div>
       <div>
@@ -375,8 +395,8 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261121g"></script>
-<script src="js/asistente.js?v=20261109j"></script>
+<script src="js/script.js?v=20261223e"></script>
+<script src="js/asistente.js?v=20261223e"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

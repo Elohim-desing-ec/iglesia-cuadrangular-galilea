@@ -27,7 +27,7 @@ if (toTop) {
 const burger = document.getElementById('burgerBtn');
 const navLinks = document.getElementById('navLinks');
 if (burger && navLinks) {
-  // phone menu: full-screen panel that fades in, locks the page behind it, closes with Esc
+  // phone menu: glass sheet under the floating bar; locks the page behind it, closes with Esc or a tap outside
   const setMenu = (open) => {
     burger.classList.toggle('open', open);
     navLinks.classList.toggle('open', open);
@@ -37,6 +37,9 @@ if (burger && navLinks) {
   burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false); });
+  document.addEventListener('click', e => {
+    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
   // stagger index for the entrance animation, and the footer's social links at the bottom of the phone menu
   navLinks.querySelectorAll(':scope > li').forEach((li, i) => li.style.setProperty('--n', i));
   const social = document.querySelector('footer .contact-social');
@@ -213,31 +216,6 @@ if (heroSlides && heroSlides.children.length > 1) {
   };
   loadSlide(slides[1]);
   setInterval(showNext, reduceMotion ? 9000 : 6000);
-}
-
-// Upcoming events row (horarios.html) - drops events whose date has passed and drives the arrow buttons.
-const eventsReel = document.getElementById('eventsReel');
-if (eventsReel) {
-  const now = new Date();
-  eventsReel.querySelectorAll('[data-fecha]').forEach(card => {
-    if (new Date(card.dataset.fecha + 'T23:59:59') < now) card.remove();
-  });
-  const section = eventsReel.closest('section');
-  if (!eventsReel.children.length) {
-    section.hidden = true;
-  } else {
-    const buttons = section.querySelectorAll('.reel-btn');
-    const updateButtons = () => {
-      const max = eventsReel.scrollWidth - eventsReel.clientWidth - 2;
-      buttons.forEach(b => { b.disabled = b.dataset.dir === '-1' ? eventsReel.scrollLeft <= 2 : eventsReel.scrollLeft >= max; });
-    };
-    buttons.forEach(b => b.addEventListener('click', () => {
-      eventsReel.scrollBy({left: Number(b.dataset.dir) * eventsReel.clientWidth * 0.8});
-    }));
-    eventsReel.addEventListener('scroll', updateButtons, {passive: true});
-    window.addEventListener('resize', updateButtons);
-    updateButtons();
-  }
 }
 
 // House-cell map (ubicacion.html) - one numbered pin per .cell-card with data-lat/data-lng, plus the church.
@@ -512,6 +490,10 @@ if (nextEvent && upcomingGrid) {
 // it shows the YouTube live player instead. Times are Ecuador time (UTC-5, no daylight saving), so the
 // countdown is correct for visitors in any time zone.
 const LIVE_SCHEDULE = {day: 0, hour: 10, minute: 0, durationMin: 150, utcOffset: -5}; // Sunday 10:00 AM, 2.5 h
+// one-off live services besides Sunday's: every countdown points to them first and goes back to Sunday afterwards
+const LIVE_SPECIALS = [
+  {start: '2026-12-23T19:30:00-05:00', title: 'Anhelo Glorioso', img: 'fotos/anuncios/anhelo-glorioso-fondo.jpg'}
+];
 const LIVE_OFFSET = LIVE_SCHEDULE.utcOffset * 3600e3;
 const LIVE_DURATION = LIVE_SCHEDULE.durationMin * 60e3;
 // start of the current or next service, as a timestamp (shared by predicas.html and the home page)
@@ -521,7 +503,23 @@ const nextServiceStart = (now) => {
   let start = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + ahead,
     LIVE_SCHEDULE.hour, LIVE_SCHEDULE.minute) - LIVE_OFFSET;
   if (now >= start + LIVE_DURATION) start += 7 * 864e5;
-  return start;
+  const special = LIVE_SPECIALS.map(e => Date.parse(e.start)).filter(t => now < t + LIVE_DURATION);
+  return Math.min(start, ...special);
+};
+// name and "Miércoles 23 de diciembre · 7:30 PM" of the service that starts at that timestamp
+const liveInfo = (start) => {
+  const special = LIVE_SPECIALS.find(e => Date.parse(e.start) === start);
+  const d = new Date(start + LIVE_OFFSET), h = d.getUTCHours();
+  const day = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'][d.getUTCDay()];
+  const month = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getUTCMonth()];
+  const time = `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  return {
+    special: !!special,
+    title: special ? special.title : 'Culto Dominical',
+    img: special ? special.img : '',
+    when: `${day} ${d.getUTCDate()} de ${month} · ${time}`,
+    short: `${new Date(Date.now() + LIVE_OFFSET).toISOString().slice(0, 10) === d.toISOString().slice(0, 10) ? 'Hoy' : day} · ${time}`
+  };
 };
 const liveBox = document.getElementById('liveCountdown');
 if (liveBox) {
@@ -530,10 +528,7 @@ if (liveBox) {
   const part = name => liveBox.querySelector(`[data-live="${name}"]`);
   const cd = part('countdown');
   const countdownHTML = cd.innerHTML;
-  const offset = LIVE_OFFSET;
   const duration = LIVE_DURATION;
-  const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-  const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const pad = n => String(n).padStart(2, '0');
 
   const nextStart = nextServiceStart;
@@ -546,11 +541,18 @@ if (liveBox) {
   toggle.addEventListener('click', showEmbed);
 
   let wasLive = null;
+  let shown = 0;
   let start = 0;
   const tick = () => {
     const now = Date.now();
     if (now >= start + duration || !start) start = nextStart(now);
     const live = now >= start;
+    if (start !== shown) {
+      shown = start;
+      const info = liveInfo(start);
+      part('title').textContent = info.special ? info.title : 'Culto Dominical en vivo';
+      part('when').textContent = `${info.when} (hora de Ecuador)`;
+    }
     if (live !== wasLive) {
       wasLive = live;
       liveBox.classList.toggle('is-live', live);
@@ -560,10 +562,6 @@ if (liveBox) {
         showEmbed();
       } else {
         cd.innerHTML = countdownHTML;
-        const d = new Date(start + offset);
-        const h = d.getUTCHours();
-        part('when').textContent = `${days[d.getUTCDay()]} ${d.getUTCDate()} de ${months[d.getUTCMonth()]} · ` +
-          `${h % 12 || 12}:${pad(d.getUTCMinutes())} ${h < 12 ? 'AM' : 'PM'} (hora de Ecuador)`;
       }
     }
     if (live) return;
@@ -575,6 +573,99 @@ if (liveBox) {
   };
   tick();
   setInterval(tick, 1000);
+}
+
+// Cover of predicas.html: the small glass card with the next live service, and the row of tall cards with its arrows
+const coverLive = document.getElementById('coverLive');
+if (coverLive) {
+  const el = name => coverLive.querySelector(`[data-cl="${name}"]`);
+  const photo = el('img').getAttribute('src');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = Date.now(), start = nextServiceStart(now), live = now >= start, info = liveInfo(start);
+    coverLive.classList.toggle('is-live', live);
+    if (el('img').getAttribute('src') !== (info.img || photo)) el('img').src = info.img || photo;
+    el('label').textContent = live ? 'En vivo ahora' : 'Próxima transmisión';
+    el('title').textContent = info.title;
+    const sec = Math.max(0, Math.floor((start - now) / 1000)), d = Math.floor(sec / 86400);
+    el('time').textContent = live ? '¡Ya empezamos!'
+      : `${info.short.replace(' ·', '')} · ${d ? `${d} d ${Math.floor(sec % 86400 / 3600)} h` : `${Math.floor(sec / 3600)}:${pad(Math.floor(sec % 3600 / 60))}:${pad(sec % 60)}`}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+document.querySelectorAll('[data-tall-row]').forEach(row => {
+  const buttons = row.parentElement.querySelectorAll('.reel-btn');
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth - 2;
+    buttons.forEach(b => {
+      b.disabled = b.dataset.dir === '-1' ? row.scrollLeft <= 2 : row.scrollLeft >= max;
+      b.hidden = max <= 0;
+    });
+  };
+  buttons.forEach(b => b.addEventListener('click', () => row.scrollBy({left: Number(b.dataset.dir) * row.clientWidth * 0.8, behavior: 'smooth'})));
+  row.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  update();
+});
+
+// Weekly services (horarios.html): the next service of the week sits in the centre, its neighbours peek out at the
+// sides. Moves with the arrows, the day buttons, a swipe, the arrow keys or a click on a side card.
+const svFlow = document.getElementById('svFlow');
+if (svFlow) {
+  const items = [...svFlow.children], n = items.length;
+  const days = document.getElementById('svDays');
+  const today = String(new Date(Date.now() + LIVE_OFFSET).getUTCDay());
+  let current = Math.max(0, items.findIndex(c => c.dataset.dia.includes(today)));
+  const tabs = items.map((card, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<b>${card.dataset.corto}</b><span>${card.querySelector('.sv-top strong').textContent}</span>`;
+    b.setAttribute('aria-label', `${card.querySelector('h3').textContent}, ${card.querySelector('.sv-tag').textContent.trim()}`);
+    b.addEventListener('click', () => go(i));
+    days.appendChild(b);
+    return b;
+  });
+  const go = (to, scrollTab = true) => {
+    current = (to + n) % n;
+    items.forEach((card, i) => {
+      let off = (i - current + n) % n;
+      if (off > n / 2) off -= n;
+      card.style.setProperty('--off', off);
+      card.style.setProperty('--dist', Math.abs(off));
+      card.style.zIndex = 10 - Math.abs(off);
+      card.classList.toggle('is-on', off === 0);
+      card.classList.toggle('is-far', Math.abs(off) > 2);
+      card.querySelector('.sv-btn').tabIndex = off === 0 ? 0 : -1;
+      tabs[i].setAttribute('aria-pressed', off === 0);
+    });
+    if (scrollTab) days.scrollTo({left: tabs[current].offsetLeft - (days.clientWidth - tabs[current].offsetWidth) / 2, behavior: 'smooth'});
+  };
+  svFlow.classList.add('is-flow');
+  go(current);
+  svFlow.parentElement.querySelectorAll('.sv-nav .reel-btn').forEach(b => b.addEventListener('click', () => go(current + Number(b.dataset.dir))));
+  let x0 = null, swiped = false;
+  svFlow.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
+  const release = e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(current + (dx < 0 ? 1 : -1)); }
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', () => { x0 = null; });
+  svFlow.addEventListener('dragstart', e => e.preventDefault());
+  svFlow.addEventListener('click', e => {
+    if (swiped) { e.preventDefault(); swiped = false; return; }
+    const card = e.target.closest('.sv-item');
+    if (card && !card.classList.contains('is-on')) { e.preventDefault(); go(items.indexOf(card)); }
+  });
+  svFlow.parentElement.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (!e.target.closest('.sv-flow,.sv-nav')) return;
+    e.preventDefault();
+    go(current + (e.key === 'ArrowRight' ? 1 : -1));
+  });
 }
 
 // Video galleries (predicas.html): one video large in a glass panel and the rest as glass cards; clicking a card
@@ -696,7 +787,10 @@ if (highlights) {
   if (mini) {
     const update = () => {
       const t = Date.now(), start = nextServiceStart(t);
-      const card = mini.closest('.hl-card');
+      const card = mini.closest('.hl-card'), info = liveInfo(start);
+      card.querySelector('[data-live-title]').textContent = info.title;
+      if (info.img) card.querySelector('.hl-bg').style.background = `url('${info.img}') center 78% / cover`;
+      card.querySelector('[data-live-sub]').textContent = info.special ? `${info.when} por YouTube` : 'Cada domingo · 10:00 AM por YouTube';
       if (t >= start) {
         card.classList.add('is-live');
         mini.innerHTML = '<span class="live-dot"></span> <strong>¡En vivo ahora!</strong>';
@@ -731,8 +825,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Status messages can be overridden per page with data-msg-* attributes on the form.
 const SUPABASE_URL = 'https://vmujhqeswldmsonoozps.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_mXiB9Ox4HWVjFVJZO55gPA_m1pzgpEo';
-// Testimonios (testimonios.html): same Supabase project as the contact form (Web-Galilea), table "testimonios_web".
-const TESTIMONIOS_DB = {url: SUPABASE_URL, key: SUPABASE_ANON_KEY};
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
@@ -788,109 +880,6 @@ if (contactForm) {
       if (statusEl) { statusEl.textContent = msg.error; statusEl.style.color = '#c0392b'; }
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = '1'; }
-    }
-  });
-}
-
-// Testimonios (testimonios.html). Wall + form on table "testimonios_web" in the church's Supabase project. New
-// testimonies are published right away (column "aprobado" defaults to true); the church removes one by deleting the
-// row or unticking "aprobado" in the Supabase dashboard. Same spam guards as the contact form.
-const tmGrid = document.getElementById('tmGrid');
-if (tmGrid) {
-  const DB = TESTIMONIOS_DB;
-  const headers = {apikey: DB.key, Authorization: `Bearer ${DB.key}`};
-  const empty = document.getElementById('tmEmpty');
-  const more = document.getElementById('tmMore');
-  const FIRST = 9;
-  const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const when = iso => { const d = new Date(iso); return `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`; };
-  let all = [];
-  let cat = '';
-  let showAll = false;
-  const render = () => {
-    const list = all.filter(t => !cat || t.categoria === cat);
-    tmGrid.innerHTML = list.map((t, i) => `<article class="tm-card"${!showAll && i >= FIRST ? ' hidden' : ''}>
-        <div class="tm-top"><span class="tm-quote"><i class="fa-solid fa-quote-left"></i></span><span class="tm-cat">${esc(t.categoria || 'Otro')}</span></div>
-        <h3>${esc(t.titulo)}</h3>
-        <p class="tm-text">${esc(t.testimonio)}</p>
-        <button type="button" class="tm-read" hidden>Leer completo <i class="fa-solid fa-chevron-down"></i></button>
-        <div class="tm-foot"><span class="tm-avatar">${esc((t.nombre || 'A').trim().charAt(0).toUpperCase())}</span>
-          <span><b>${esc(t.nombre || 'Anónimo')}</b><small>${when(t.created_at)}</small></span></div>
-      </article>`).join('');
-    // "Leer completo" only on the long ones
-    tmGrid.querySelectorAll('.tm-card').forEach(card => {
-      const text = card.querySelector('.tm-text');
-      const btn = card.querySelector('.tm-read');
-      if (text.scrollHeight > text.clientHeight + 4) {
-        btn.hidden = false;
-        btn.addEventListener('click', () => {
-          const open = card.classList.toggle('is-open');
-          btn.innerHTML = open ? 'Mostrar menos <i class="fa-solid fa-chevron-up"></i>' : 'Leer completo <i class="fa-solid fa-chevron-down"></i>';
-        });
-      }
-    });
-    empty.hidden = list.length > 0;
-    more.hidden = showAll || list.length <= FIRST;
-  };
-  more.addEventListener('click', () => { showAll = true; render(); });
-  document.querySelectorAll('#tmFilters button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#tmFilters button').forEach(x => x.classList.toggle('is-on', x === b));
-    cat = b.dataset.cat;
-    showAll = false;
-    render();
-  }));
-  const load = () => fetch(`${DB.url}/rest/v1/testimonios_web?select=id,nombre,titulo,categoria,testimonio,created_at&order=created_at.desc&limit=200`, {headers})
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(rows => { all = rows; render(); })
-    .catch(() => { empty.hidden = false; });
-  if (DB.url) load(); else empty.hidden = false;
-
-  const form = document.getElementById('testimonyForm');
-  const status = document.getElementById('tmStatus');
-  const submit = document.getElementById('tmSubmit');
-  const text = document.getElementById('tmTexto');
-  const count = document.getElementById('tmCount');
-  text.addEventListener('input', () => { count.textContent = `${text.value.length} / 2000`; });
-  const loadedAt = Date.now();
-  const say = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ''; };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const titulo = (data.get('titulo') || '').trim();
-    const testimonio = (data.get('testimonio') || '').trim();
-    if (titulo.length < 3) return say('Escribe un título corto para tu testimonio.', 'error');
-    if (testimonio.length < 20) return say('Cuéntanos un poco más (al menos 20 letras).', 'error');
-    if (!data.get('acepto')) return say('Marca la casilla para aceptar que se publique.', 'error');
-    const thanks = '¡Gracias por compartir! Tu testimonio ya está publicado.';
-    // robots: the hidden field gets filled, or the form is sent within 4 seconds of opening the page
-    if (data.get('sitio_web') || Date.now() - loadedAt < 4000) { form.reset(); return say(thanks, 'ok'); }
-    let last = 0;
-    try { last = Number(sessionStorage.getItem('testimonio-enviado')) || 0; } catch (err) {}
-    if (Date.now() - last < 60000) return say('Ya recibimos tu testimonio. Espera un minuto antes de enviar otro.', '');
-    if (!DB.url) return say('Muy pronto podrás compartir tu testimonio aquí.', '');
-    submit.disabled = true;
-    say('Enviando…', '');
-    try {
-      const res = await fetch(`${DB.url}/rest/v1/testimonios_web`, {
-        method: 'POST',
-        headers: {...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
-        body: JSON.stringify({nombre: (data.get('nombre') || '').trim() || null, categoria: data.get('categoria'), titulo, testimonio})
-      });
-      if (!res.ok) throw new Error(res.status);
-      try { sessionStorage.setItem('testimonio-enviado', String(Date.now())); } catch (err) {}
-      form.reset();
-      count.textContent = '0 / 2000';
-      say(thanks, 'ok');
-      // show it on the wall right away
-      cat = '';
-      showAll = false;
-      document.querySelectorAll('#tmFilters button').forEach(x => x.classList.toggle('is-on', !x.dataset.cat));
-      load().then(() => document.getElementById('testimonios').scrollIntoView({behavior: 'smooth'}));
-    } catch (err) {
-      say('No pudimos enviar tu testimonio. Intenta de nuevo en un momento.', 'error');
-    } finally {
-      submit.disabled = false;
     }
   });
 }
@@ -1426,6 +1415,8 @@ if (heroEl) {
       const start = nextServiceStart(now);
       const live = now >= start;
       heroLive.classList.toggle('is-live', live);
+      const info = liveInfo(start);
+      heroLive.querySelector('[data-hl-when]').textContent = info.special ? `${info.title} · ${info.short}` : info.short;
       label.textContent = live ? '¡Estamos en vivo!' : 'Próximo culto en vivo';
       go.textContent = live ? 'Ver en vivo ahora' : 'Ver transmisión';
       if (live) return;
