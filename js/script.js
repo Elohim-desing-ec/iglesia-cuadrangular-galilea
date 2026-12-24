@@ -846,66 +846,34 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 }
 
-// Contact form (contacto.html and ingles.html) - sends to Supabase.
-// Status messages can be overridden per page with data-msg-* attributes on the form.
-const SUPABASE_URL = 'https://vmujhqeswldmsonoozps.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_mXiB9Ox4HWVjFVJZO55gPA_m1pzgpEo';
+// Contact form (contacto.html and ingles.html) - opens WhatsApp with the message already written.
+// Nothing is stored on the web: the person still has to press send in WhatsApp.
+const CONTACT_WHATSAPP = '593959009768';
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   const statusEl = document.getElementById('contactFormStatus');
-  const submitBtn = document.getElementById('contactSubmitBtn');
-  const msg = {
-    sending: contactForm.dataset.msgSending || 'Enviando...',
-    success: contactForm.dataset.msgSuccess || '¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.',
-    error: contactForm.dataset.msgError || 'No pudimos enviar tu mensaje. Intenta de nuevo en un momento.',
-    wait: contactForm.dataset.msgWait || 'Ya recibimos tu mensaje. Espera unos segundos antes de enviar otro.'
-  };
-  // spam guards: a hidden field only robots fill in, a minimum time on the page, and a pause between messages
-  const loadedAt = Date.now();
-  contactForm.addEventListener('submit', async function(e){
+  const en = document.documentElement.lang.startsWith('en') || contactForm.dataset.lang === 'en';
+  const t = en
+    ? { hello: 'Hello, I am writing from the Galilea website.', nombre: 'Name', correo: 'Email', telefono: 'Phone', motivo: 'Subject', mensaje: 'Message', done: 'Your message is ready in WhatsApp: just press send. ', link: 'Did it not open? Tap here.' }
+    : { hello: 'Hola, escribo desde la página web de Galilea.', nombre: 'Nombre', correo: 'Correo', telefono: 'Teléfono', motivo: 'Motivo', mensaje: 'Mensaje', done: 'Tu mensaje está listo en WhatsApp: solo falta que presiones enviar. ', link: '¿No se abrió? Toca aquí.' };
+  contactForm.addEventListener('submit', function(e){
     e.preventDefault();
-    const data = new FormData(contactForm);
-    const showStatus = (text, color) => { if (statusEl) { statusEl.textContent = text; statusEl.style.color = color; } };
-    if (data.get('sitio_web') || Date.now() - loadedAt < 3000) {
-      showStatus(msg.success, 'var(--accent-600)');
-      contactForm.reset();
-      return;
+    const val = name => contactForm.elements[name].value.trim();
+    const lines = [t.hello, '', `*${t.nombre}:* ${val('nombre')}`, `*${t.correo}:* ${val('correo')}`];
+    if (val('telefono')) lines.push(`*${t.telefono}:* ${val('telefono')}`);
+    lines.push(`*${t.motivo}:* ${contactForm.elements.motivo.selectedOptions[0].text}`, '', `*${t.mensaje}:*`, val('mensaje'));
+    const url = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+    // the form is not cleared: if WhatsApp does not open, the person keeps what they wrote
+    if (statusEl) {
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.link;
+      a.style.textDecoration = 'underline';
+      statusEl.setAttribute('role', 'status');
+      statusEl.replaceChildren(t.done, a);
     }
-    let lastSent = 0;
-    try { lastSent = Number(sessionStorage.getItem('contacto-enviado')) || 0; } catch (err) {}
-    if (Date.now() - lastSent < 30000) {
-      showStatus(msg.wait, 'var(--text-muted)');
-      return;
-    }
-    const payload = {
-      nombre: data.get('nombre') || '',
-      correo: data.get('correo') || '',
-      telefono: data.get('telefono') || '',
-      motivo: data.get('motivo') || '',
-      mensaje: data.get('mensaje') || ''
-    };
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.7'; }
-    if (statusEl) { statusEl.textContent = msg.sending; statusEl.style.color = 'var(--text-muted)'; }
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/mensajes_contacto`, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('request failed');
-      if (statusEl) { statusEl.textContent = msg.success; statusEl.style.color = 'var(--accent-600)'; }
-      try { sessionStorage.setItem('contacto-enviado', Date.now()); } catch (err) {}
-      contactForm.reset();
-    } catch (err) {
-      if (statusEl) { statusEl.textContent = msg.error; statusEl.style.color = '#c0392b'; }
-    } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = '1'; }
-    }
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else window.location.href = url;
   });
 }
 
