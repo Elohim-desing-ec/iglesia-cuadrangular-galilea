@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="css/fonts.css?v=20261109j">
 <link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261224b"></script>
-<link rel="stylesheet" href="css/style.css?v=20261224b">
+<script src="js/navidad.js?v=20261224l"></script>
+<link rel="stylesheet" href="css/style.css?v=20261224l">
 </head>
 <body>
 
@@ -78,23 +78,31 @@
   </div>
 </header>
 
-<!-- ===== PAGE BANNER ===== -->
-<section class="page-banner page-banner-photo pb-cine">
-  <div class="pb-media" style="background-image:url('fotos/portada/v2-horarios.jpg');background-position:center 45%;" aria-hidden="true"></div>
-  <span class="pb-grain" aria-hidden="true"></span>
-  <span class="pb-side" aria-hidden="true">Iglesia Galilea · Milagro</span>
+<!-- ===== PORTADA DE HORARIOS (botón "Visítanos"): palabra gigante detrás de las hermanas, templo de fondo
+     y franja de vidrio con los cuatro servicios de la semana ===== -->
+<section class="page-banner ct2-hero ct3 vi3">
+  <div class="ct3-bg" style="background-image:url('fotos/usadas/portada/visitanos-fondo.jpg');" aria-hidden="true"></div>
+  <span class="ct3-reed" aria-hidden="true"></span>
+  <img class="ct3-person" src="fotos/usadas/portada/horarios-navidad.webp" alt="Predicador de Iglesia Cuadrangular Galilea con saco verde, compartiendo la Palabra con el brazo abierto" width="1200" height="1374" fetchpriority="high">
   <div class="container">
-    <div class="eyebrow">Horarios de servicio</div>
-    <h1>Te esperamos esta semana</h1>
-    <p class="pb-sub">Hay un lugar para ti cada semana. Ven como eres.</p>
-    <div class="pb-facts"><span><i class="fa-solid fa-sun"></i> Domingo · 10:00 AM</span><span><i class="fa-solid fa-book-bible"></i> Miércoles · 7:30 PM</span><span><i class="fa-solid fa-house-user"></i> Viernes · Células 7:30 PM</span><span><i class="fa-solid fa-fire"></i> Sábado · Jóvenes 7:30 PM</span></div>
+    <div class="ct2-head">
+      <div class="eyebrow">Te esperamos</div>
+      <h1><span class="ct3-l1">Horarios</span> <span class="ct3-l2">de la semana</span></h1>
+      <p class="pb-sub">Hay un lugar para ti cada semana. Ven como eres.</p>
+      <div class="pb-facts"><a href="ubicacion.html"><span><i class="fa-solid fa-location-dot"></i> Cómo llegar</span></a></div>
       <div class="breadcrumb">
-      <a href="index.html">Inicio</a>
-      <i class="fa-solid fa-chevron-right"></i>
-      <span>Horarios</span>
+        <a href="index.html">Inicio</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Horarios</span>
       </div>
+    </div>
+    <ul class="vi-week">
+      <li><small>Domingo</small><strong>10:00 <em>AM</em></strong><span>Servicio Dominical</span></li>
+      <li><small>Miércoles</small><strong>7:30 <em>PM</em></strong><span>Estudio Bíblico</span></li>
+      <li><small>Viernes</small><strong>7:30 <em>PM</em></strong><span>Células</span></li>
+      <li><small>Sábado</small><strong>7:30 <em>PM</em></strong><span>Jóvenes</span></li>
+    </ul>
   </div>
-  <span class="pb-scroll" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></span>
 </section>
 
 <!-- ===== HORARIOS ===== -->
@@ -109,7 +117,7 @@
          Los botones con día y hora de abajo los crea js/script.js con data-corto y la hora de cada tarjeta. -->
     <div class="sv-flow reveal" id="svFlow" role="group" aria-roledescription="carrusel" aria-label="Servicios de la semana">
       <article class="sv-item" data-dia="0" data-corto="Dom">
-        <img src="fotos/portada/v2-inicio-6.jpg" alt="Congregación con las manos levantadas durante la adoración" loading="lazy" style="object-position:center 40%">
+        <img src="fotos/usadas/portada/v2-inicio-6.jpg" alt="Congregación con las manos levantadas durante la adoración" loading="lazy" style="object-position:center 40%">
         <div class="sv-info">
           <div class="sv-top"><h3>Servicio Dominical</h3><strong>10:00 AM</strong></div>
           <p>Adoración, palabra y comunión para toda la familia en nuestro salón principal.</p>
@@ -118,7 +126,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="" data-corto="1.er dom">
-        <img src="fotos/carrusel/comunidad-56.jpg" alt="Hermanos orando con la cabeza inclinada" loading="lazy" style="object-position:center 30%">
+        <img src="fotos/usadas/carrusel/comunidad-56.jpg" alt="Hermanos orando con la cabeza inclinada" loading="lazy" style="object-position:center 30%">
         <div class="sv-info">
           <div class="sv-top"><h3>Ayuno</h3><strong>1:00 PM</strong></div>
           <p>Un tiempo dedicado a buscar la presencia de Dios en ayuno y oración.</p>
@@ -127,7 +135,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="1" data-corto="Lun">
-        <img src="fotos/carrusel/comunidad-57.jpg" alt="Hermano con la mano levantada en oración" loading="lazy" style="object-position:center 30%">
+        <img src="fotos/usadas/carrusel/comunidad-57.jpg" alt="Hermano con la mano levantada en oración" loading="lazy" style="object-position:center 30%">
         <div class="sv-info">
           <div class="sv-top"><h3>Culto de Oración</h3><strong>7:30 PM</strong></div>
           <p>Nos reunimos para interceder y buscar la presencia de Dios en oración.</p>
@@ -136,7 +144,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="2" data-corto="Mar">
-        <img src="fotos/carrusel/comunidad-42.jpg" alt="Damas y caballeros adorando juntos en el templo" loading="lazy" style="object-position:center 30%">
+        <img src="fotos/usadas/carrusel/comunidad-42.jpg" alt="Damas y caballeros adorando juntos en el templo" loading="lazy" style="object-position:center 30%">
         <div class="sv-info">
           <div class="sv-top"><h3>Damas y Caballeros</h3><strong>7:30 PM</strong></div>
           <p>Se alternan cada semana: primero el culto de damas, luego el de caballeros.</p>
@@ -145,7 +153,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="" data-corto="Últ. mar">
-        <img src="fotos/carrusel/comunidad-50.jpg" alt="Familias sentadas escuchando la Palabra" loading="lazy" style="object-position:center 40%">
+        <img src="fotos/usadas/carrusel/comunidad-50.jpg" alt="Familias sentadas escuchando la Palabra" loading="lazy" style="object-position:center 40%">
         <div class="sv-info">
           <div class="sv-top"><h3>Culto de Parejas</h3><strong>7:30 PM</strong></div>
           <p>Un espacio especial para fortalecer los matrimonios, una vez al mes.</p>
@@ -154,7 +162,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="3" data-corto="Mié">
-        <img src="fotos/caballeros/07.jpg" alt="Biblia abierta con versículos subrayados" loading="lazy" style="object-position:center 55%">
+        <img src="fotos/usadas/caballeros/07.jpg" alt="Biblia abierta con versículos subrayados" loading="lazy" style="object-position:center 55%">
         <div class="sv-info">
           <div class="sv-top"><h3>Estudio Bíblico</h3><strong>7:30 PM</strong></div>
           <p>Profundiza en la Palabra con enseñanzas prácticas para tu vida diaria.</p>
@@ -163,7 +171,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="45" data-corto="Vie">
-        <img src="fotos/juventud/galeria-09.jpg" alt="Grupo reunido de noche en un patio, sentado en círculo" loading="lazy" style="object-position:center 60%">
+        <img src="fotos/usadas/juventud/galeria-09.jpg" alt="Grupo reunido de noche en un patio, sentado en círculo" loading="lazy" style="object-position:center 60%">
         <div class="sv-info">
           <div class="sv-top"><h3>Células Hogares</h3><strong>7:30 PM</strong></div>
           <p>Nos reunimos en el sector de cada célula, en casa de los líderes que abrieron sus puertas para recibirte.</p>
@@ -172,7 +180,7 @@
         </div>
       </article>
       <article class="sv-item" data-dia="6" data-corto="Sáb">
-        <img src="fotos/juventud/galeria-01.jpg" alt="Grupo de jóvenes de la iglesia sonriendo" loading="lazy" style="object-position:center 30%">
+        <img src="fotos/usadas/juventud/galeria-01.jpg" alt="Grupo de jóvenes de la iglesia sonriendo" loading="lazy" style="object-position:center 30%">
         <div class="sv-info">
           <div class="sv-top"><h3>Culto de Jóvenes</h3><strong>7:30 PM</strong></div>
           <p>Adoración y enseñanza diseñada especialmente para adolescentes y jóvenes.</p>
@@ -216,7 +224,7 @@
       <div class="ad-reel" data-ad-reel>
         <article class="ad-card reveal" data-fin="2026-12-23T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Anhelo Glorioso">
-            <img src="fotos/anuncios/anhelo-glorioso.jpg" alt="Afiche: Anhelo Glorioso, servicio especial de Navidad" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/anhelo-glorioso.jpg" alt="Afiche: Anhelo Glorioso, servicio especial de Navidad" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -234,7 +242,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2026-12-26T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Especial de Navidad">
-            <img src="fotos/anuncios/especial-navidad.jpg" alt="Afiche: Especial de Navidad, sábado 26 de diciembre · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/especial-navidad.jpg" alt="Afiche: Especial de Navidad, sábado 26 de diciembre · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -252,7 +260,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2026-12-28T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Culto de Oración y Petición">
-            <img src="fotos/anuncios/culto-oracion.jpg" alt="Afiche: Culto de Oración y Petición, lunes 28 de diciembre · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/culto-oracion.jpg" alt="Afiche: Culto de Oración y Petición, lunes 28 de diciembre · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -271,7 +279,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-03T13:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Santa Cena">
-            <img src="fotos/anuncios/santa-cena.jpg" alt="Afiche: Santa Cena, domingo 3 de enero de 2027 · 10:00 AM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/santa-cena.jpg" alt="Afiche: Santa Cena, domingo 3 de enero de 2027 · 10:00 AM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -289,7 +297,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-03T16:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Tiempo de Ayuno">
-            <img src="fotos/anuncios/ayuno.jpg" alt="Afiche: Tiempo de Ayuno, domingo 3 de enero de 2027 · 1:00 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/ayuno.jpg" alt="Afiche: Tiempo de Ayuno, domingo 3 de enero de 2027 · 1:00 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -307,7 +315,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-05T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Culto de Damas">
-            <img src="fotos/anuncios/culto-damas.jpg" alt="Afiche: Culto de Damas, martes 5 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/culto-damas.jpg" alt="Afiche: Culto de Damas, martes 5 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -325,7 +333,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-06T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Estudio Bíblico">
-            <img src="fotos/anuncios/estudio-biblico.jpg" alt="Afiche: Estudio Bíblico, miércoles 6 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/estudio-biblico.jpg" alt="Afiche: Estudio Bíblico, miércoles 6 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -343,7 +351,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-08T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Células Hogares">
-            <img src="fotos/anuncios/celulas-hogares.jpg" alt="Afiche: Células Hogares, viernes 8 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/celulas-hogares.jpg" alt="Afiche: Células Hogares, viernes 8 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -362,7 +370,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-12T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Culto de Caballeros">
-            <img src="fotos/anuncios/culto-caballeros.jpg" alt="Afiche: Culto de Caballeros, martes 12 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/culto-caballeros.jpg" alt="Afiche: Culto de Caballeros, martes 12 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -381,7 +389,7 @@
         </article>
         <article class="ad-card reveal">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Servicio Dominical">
-            <img src="fotos/anuncios/servicio-dominical.jpg" alt="Afiche: Servicio Dominical, todos los domingos · 10:00 AM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/servicio-dominical.jpg" alt="Afiche: Servicio Dominical, todos los domingos · 10:00 AM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -492,8 +500,8 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261224b"></script>
-<script src="js/asistente.js?v=20261224b"></script>
+<script src="js/script.js?v=20261224l"></script>
+<script src="js/asistente.js?v=20261224l"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

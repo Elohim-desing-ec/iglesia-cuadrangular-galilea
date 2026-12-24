@@ -48,7 +48,7 @@ los 21 archivos `.html`**.
 │   ├── biblia-bes.json    la Biblia en Español Sencillo (dominio público) que usa el asistente
 │   └── globo-puntos.js    el planeta de puntos de Misiones y Ubicación
 ├── data/predicas.json     lista de cultos del canal de YouTube (se actualiza sola, ver abajo)
-├── fotos/                 fotos por sección (portada, carrusel, anuncios, ministerios…; "grande/" = versión ampliada)
+├── fotos/                 "usadas/" = las que ya muestra la web, por sección ("grande/" = versión ampliada); las nuevas se ponen en fotos/
 ├── img/                   logo, íconos de la pestaña, fotos de pastores y portadas
 ├── fonts/                 archivos de las tipografías
 ├── supabase/              el SQL de las tablas de la base de datos (referencia; no se publica)
@@ -119,7 +119,7 @@ Supabase son los formularios de `contacto.html` e `ingles.html` (tabla `mensajes
 |---|---|
 | Agregar un video de danza | `predicas.html`, sección Danza: copia una línea `<a class="video-card" …>` y cambia el enlace y el título |
 | Agregar un evento | `eventos.html`: copia una `.event-card` y cambia fotos, textos, `data-inicio` y `data-fin` |
-| Agregar un póster de anuncio | Imagen en `fotos/anuncios/` (nombre sin espacios) y una tarjeta en la sección Anuncios con su `data-fin` |
+| Agregar un póster de anuncio | Imagen en `fotos/usadas/anuncios/` (nombre sin espacios) y una tarjeta en la sección Anuncios con su `data-fin` |
 | Cambiar el horario del culto en vivo | `LIVE_SCHEDULE` en `js/script.js` |
 | Cambiar teléfonos, correos o redes | Contacto, Inglés, pie de página (21 páginas) y los datos para Google en `index.html` |
 | Agregar una célula al mapa | `ubicacion.html`: copia una `.cell-card` con su `data-lat` y `data-lng` |
@@ -137,7 +137,7 @@ todas las páginas. Así los visitantes no se quedan con la versión vieja guard
    No abras los `.html` con doble clic: así no carga la lista de cultos.
 2. Copiar **solo los archivos cambiados** a una copia del repositorio, hacer commit y push a `main`.
    Nunca subir `_material/` ni `supabase/`, ni carpetas de fotos originales sin comprimir (los pósters nuevos van
-   comprimidos a `fotos/anuncios/`).
+   comprimidos a `fotos/usadas/anuncios/`).
 3. GitHub Pages publica en uno o dos minutos. Si alguien ve la versión vieja, que recargue la página.
 
 ---

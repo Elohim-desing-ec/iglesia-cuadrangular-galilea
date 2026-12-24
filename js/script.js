@@ -517,7 +517,7 @@ if (nextEvent && upcomingGrid) {
 const LIVE_SCHEDULE = {day: 0, hour: 10, minute: 0, durationMin: 150, utcOffset: -5}; // Sunday 10:00 AM, 2.5 h
 // one-off live services besides Sunday's: every countdown points to them first and goes back to Sunday afterwards
 const LIVE_SPECIALS = [
-  {start: '2026-12-23T19:30:00-05:00', title: 'Anhelo Glorioso', img: 'fotos/anuncios/anhelo-glorioso-fondo.jpg'}
+  {start: '2026-12-23T19:30:00-05:00', title: 'Anhelo Glorioso', img: 'fotos/usadas/anuncios/anhelo-glorioso-fondo.jpg'}
 ];
 const LIVE_OFFSET = LIVE_SCHEDULE.utcOffset * 3600e3;
 const LIVE_DURATION = LIVE_SCHEDULE.durationMin * 60e3;
