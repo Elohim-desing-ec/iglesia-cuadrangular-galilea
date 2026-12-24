@@ -15,7 +15,8 @@
     cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
     const ctx = cv.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const phone = window.matchMedia('(max-width:960px)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2);
 
     // dibujos de copos hechos una sola vez: puntos suaves y cristales de seis puntas. Llevan una sombra azul muy leve
     // para que se vean también sobre las secciones claras.
@@ -89,6 +90,7 @@
 
     let t = 0, raf = 0, last = performance.now();
     const frame = (now) => {
+      if (root.classList.contains('lite')) { cv.remove(); raf = 0; return; } // equipo lento (js/script.js): sin nieve
       const dt = Math.min((now - last) / 16.7, 3);
       last = now; t += 0.01 * dt;
       ctx.clearRect(0, 0, W, H);
@@ -119,7 +121,7 @@
     // con la pestaña oculta no se gasta batería
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) cancelAnimationFrame(raf);
-      else { last = performance.now(); raf = requestAnimationFrame(frame); }
+      else if (cv.isConnected) { last = performance.now(); raf = requestAnimationFrame(frame); }
     });
   });
 })();

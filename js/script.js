@@ -1,6 +1,31 @@
 // Todo va dentro de una función para no crear variables globales: el script de PayPhone
 // define cientos de nombres globales cortos (io, a, b...) y un choque de nombres lo rompe.
 (() => {
+// Light mode (html.lite) for slow devices: no blur and no snow, everything else stays the same. It turns on at once
+// on phones with 2 GB of memory or less, or when the page is really seen to stutter (under ~24 frames per second
+// for about 2 seconds of visible time), whatever the browser; it is remembered until the tab is closed.
+(() => {
+  const root = document.documentElement;
+  const on = () => { root.classList.add('lite'); try { sessionStorage.setItem('lite', '1'); } catch (e) { /* private mode */ } };
+  let saved = false;
+  try { saved = sessionStorage.getItem('lite') === '1'; } catch (e) { /* private mode */ }
+  if (saved || (navigator.deviceMemory && navigator.deviceMemory <= 2)) { on(); return; }
+  let last = 0, time = 0, frames = 0, slow = 0, blocks = 0;
+  const watch = (now) => {
+    const dt = now - last;
+    last = now;
+    if (dt < 1000 && !document.hidden) { time += dt; frames++; } // longer gaps are a tab switch, not a slow device
+    if (time >= 1000) {
+      slow = frames < 24 ? slow + 1 : 0;
+      time = frames = 0;
+      if (slow >= 2) { on(); return; }
+      if (++blocks >= 30) return; // 30 seconds without trouble: stop measuring
+    }
+    requestAnimationFrame(watch);
+  };
+  window.addEventListener('load', () => setTimeout(() => requestAnimationFrame(t => { last = t; requestAnimationFrame(watch); }), 2500));
+})();
+
 // Header scroll effect
 const header = document.getElementById('siteHeader');
 const toTop = document.getElementById('toTop');
