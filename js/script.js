@@ -48,54 +48,78 @@ if (toTop) {
   toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 }
 
-// Mobile menu
-const burger = document.getElementById('burgerBtn');
-const navLinks = document.getElementById('navLinks');
-if (burger && navLinks) {
-  // phone menu: glass sheet under the floating bar; locks the page behind it, closes with Esc or a tap outside
-  const setMenu = (open) => {
-    burger.classList.toggle('open', open);
-    navLinks.classList.toggle('open', open);
-    document.documentElement.classList.toggle('menu-open', open);
-    burger.setAttribute('aria-expanded', open);
-  };
-  burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
-  navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false); });
-  document.addEventListener('click', e => {
-    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !burger.contains(e.target)) setMenu(false);
-  });
-  // stagger index for the entrance animation, and the footer's social links at the bottom of the phone menu
-  navLinks.querySelectorAll(':scope > li').forEach((li, i) => li.style.setProperty('--n', i));
+// Menú del celular y la tableta (≤960px): barra de abajo con lo más usado y hoja con todas las páginas.
+// En computadora se usa el menú de arriba (#navLinks). Para cambiar una página del menú, edita MENU.
+const MENU = [
+  ['La iglesia', [['index.html', 'house', 'Inicio'], ['nosotros.html', 'church', 'Nosotros'], ['historia-cuadrangular.html', 'landmark', 'Historia'], ['ubicacion.html', 'location-dot', 'Ubicación'], ['ubicacion.html#celulas', 'house-chimney', 'Células'], ['contacto.html', 'envelope', 'Contacto']]],
+  ['Cada semana', [['horarios.html', 'clock', 'Horarios'], ['eventos.html', 'calendar-days', 'Eventos'], ['predicas.html', 'circle-play', 'Prédicas']]],
+  ['Comunidad', [['comunidad.html', 'people-group', 'Comunidad'], ['ministerios.html', 'hands-holding-circle', 'Ministerios'], ['misiones.html', 'earth-americas', 'Misiones'], ['comunidad.html#anuncios', 'bullhorn', 'Anuncios'], ['alabanzas.html', 'music', 'Alabanzas'], ['podcast.html', 'podcast', 'Podcast']]]
+];
+const BARRA = [['index.html', 'house', 'Inicio'], ['eventos.html', 'calendar-days', 'Agenda'], ['predicas.html', 'circle-play', 'Prédicas'], ['ofrendas.html', 'hand-holding-heart', 'Ofrendar']];
+if (document.getElementById('burgerBtn')) {
+  const aqui = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  const esta = h => h.replace('.html', '') === aqui;
+  const enlace = ([h, ico, txt]) => `<a href="${h}"${esta(h) ? ' class="on" aria-current="page"' : ''}><i class="fa-solid fa-${ico}" aria-hidden="true"></i><span>${txt}</span></a>`;
+  const enBarra = BARRA.some(b => esta(b[0]));
+  const caja = document.createElement('div');
+  caja.className = 'mm';
+  caja.innerHTML = `<div class="mm-fondo"></div>
+    <div class="mm-hoja" id="mmHoja" role="dialog" aria-modal="true" aria-label="Menú" inert>
+      <div class="mm-asa" aria-hidden="true"></div>
+      ${MENU.map(([t, l]) => `<p>${t}</p><div class="mm-red">${l.map(enlace).join('')}</div>`).join('')}
+      <div class="mm-pie"></div>
+    </div>
+    <nav class="mm-barra" aria-label="Principal">${BARRA.map(enlace).join('')}<button type="button" class="${enBarra ? '' : 'on'}" aria-expanded="false" aria-controls="mmHoja"><i class="fa-solid fa-grip" aria-hidden="true"></i><span>Menú</span></button></nav>`;
+  document.body.appendChild(caja);
+  document.documentElement.classList.add('con-mm');
+  const hoja = caja.querySelector('.mm-hoja'), boton = caja.querySelector('.mm-barra button');
   const social = document.querySelector('footer .contact-social');
-  if (social) {
-    const li = document.createElement('li');
-    li.className = 'nav-social';
-    li.style.setProperty('--n', navLinks.children.length);
-    li.appendChild(social.cloneNode(true));
-    navLinks.appendChild(li);
-  }
+  if (social) caja.querySelector('.mm-pie').appendChild(social.cloneNode(true));
+  const abre = si => {
+    document.documentElement.classList.toggle('mm-abierto', si);
+    hoja.inert = !si;
+    boton.setAttribute('aria-expanded', si);
+    boton.querySelector('i').className = `fa-solid fa-${si ? 'xmark' : 'grip'}`;
+    boton.querySelector('span').textContent = si ? 'Cerrar' : 'Menú';
+    if (si) hoja.scrollTop = 0; else hoja.style.transform = '';
+  };
+  const abierto = () => document.documentElement.classList.contains('mm-abierto');
+  boton.addEventListener('click', () => abre(!abierto()));
+  caja.querySelector('.mm-fondo').addEventListener('click', () => abre(false));
+  hoja.addEventListener('click', e => { if (e.target.closest('a')) abre(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) { abre(false); boton.focus(); } });
+  window.matchMedia('(min-width:961px)').addEventListener('change', e => { if (e.matches) abre(false); });
+  window.addEventListener('pageshow', e => { if (e.persisted) abre(false); });
+  // se cierra deslizando hacia abajo, como en las apps
+  let y0 = null;
+  hoja.addEventListener('touchstart', e => { y0 = hoja.scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive: true});
+  hoja.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    const d = e.touches[0].clientY - y0;
+    hoja.style.transform = d > 0 ? `translateY(${d}px)` : '';
+  }, {passive: true});
+  hoja.addEventListener('touchend', e => {
+    if (y0 === null) return;
+    const d = e.changedTouches[0].clientY - y0; y0 = null;
+    if (d > 90) abre(false); else hoja.style.transform = '';
+  });
 }
 
 // Privacy consent (Ecuador's LOPDP). The site sets no tracking cookies of its own; YouTube and Google Maps embeds can,
 // so each one waits behind a placeholder until the visitor allows external content. The choice is kept in
 // localStorage ('galilea-consent' = 'all' | 'necessary') and can be changed from the footer "Cookies" button.
 const CONSENT_KEY = 'galilea-consent';
-// ingles.html is the English page (its <html lang> stays "es" because the menu is in Spanish)
-const CONSENT_TEXT = /ingles\.html$/.test(location.pathname) ? {
-  title: 'Your privacy matters',
-  text: 'This site uses no tracking cookies of its own. YouTube videos and Google maps may use cookies, so they only load if you allow them.',
-  more: 'Privacy Policy', all: 'Accept all', necessary: 'Only necessary',
-  phText: p => `${p} may use cookies. It only loads if you allow it.`, loadOne: 'Load this one', loadAll: 'Always allow'
-} : {
+const CONSENT_TEXT = {
   title: 'Tu privacidad importa',
-  text: 'Esta web no usa cookies propias de seguimiento. Los videos de YouTube y los mapas de Google sí pueden usarlas, por eso solo se cargan si los permites.',
+  text: 'Esta web no usa cookies propias de seguimiento. Los videos de YouTube y Facebook, Spotify y los mapas de Google sí pueden usarlas, por eso solo se cargan si los permites.',
   more: 'Política de privacidad', all: 'Aceptar todo', necessary: 'Solo necesarias',
   phText: p => `${p} puede usar cookies. Se carga solo si lo permites.`, loadOne: 'Cargar solo este', loadAll: 'Permitir siempre'
 };
 const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } };
-const providerOf = url => url.includes('youtube') ? 'YouTube' : 'Google Maps';
+const providerOf = url => url.includes('youtube') ? 'YouTube' : url.includes('facebook') ? 'Facebook' : url.includes('spotify') ? 'Spotify' : 'Google Maps';
+const PROVIDER_ICON = {YouTube: 'fa-brands fa-youtube', Facebook: 'fa-brands fa-facebook', Spotify: 'fa-brands fa-spotify', 'Google Maps': 'fa-solid fa-map-location-dot'};
 const startIframe = (iframe) => {
+  if (!/maps|spotify/.test(iframe.dataset.consentSrc)) document.dispatchEvent(new Event('galilea:media')); // calla la música de fondo
   iframe.previousElementSibling?.classList.contains('ext-ph') && iframe.previousElementSibling.remove();
   iframe.style.removeProperty('display');
   if (!iframe.src) iframe.src = iframe.dataset.consentSrc;
@@ -105,7 +129,7 @@ const showPlaceholder = (iframe) => {
   const provider = providerOf(iframe.dataset.consentSrc);
   const ph = document.createElement('div');
   ph.className = 'ext-ph' + (getComputedStyle(iframe).position === 'absolute' ? ' ext-ph-fill' : '');
-  ph.innerHTML = `<i class="${provider === 'YouTube' ? 'fa-brands fa-youtube' : 'fa-solid fa-map-location-dot'}"></i>
+  ph.innerHTML = `<i class="${PROVIDER_ICON[provider]}"></i>
     <p>${CONSENT_TEXT.phText(provider)}</p>
     <div class="ext-ph-actions"><button type="button" class="ext-ph-one">${CONSENT_TEXT.loadOne}</button>
     <button type="button" class="ext-ph-all">${CONSENT_TEXT.loadAll}</button></div>`;
@@ -184,26 +208,6 @@ document.querySelectorAll('.faq-item').forEach(item => {
   });
 });
 
-// Testimonial slider (only present on index.html)
-const track = document.getElementById('testiTrack');
-const dotsWrap = document.getElementById('testiDots');
-if (track && dotsWrap) {
-  const slides = track.children.length;
-  let current = 0;
-  for (let i = 0; i < slides; i++) {
-    const dot = document.createElement('button');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => goToSlide(i));
-    dotsWrap.appendChild(dot);
-  }
-  function goToSlide(i) {
-    current = i;
-    track.style.transform = `translateX(-${i * 100}%)`;
-    [...dotsWrap.children].forEach((d, idx) => d.classList.toggle('active', idx === i));
-  }
-  setInterval(() => { goToSlide((current + 1) % slides); }, 6000);
-}
-
 // Hero slideshow (only present on index.html) - crossfades the cover photos every few seconds.
 // Each photo is downloaded just before it is shown, so the page does not load all of them at once.
 const heroSlides = document.getElementById('heroSlides');
@@ -226,24 +230,56 @@ if (heroSlides && heroSlides.children.length > 1) {
   };
   let current = 0;
   let busy = false;
-  const showNext = () => {
-    if (busy || document.hidden) return;
+  // tarjetas con las próximas fotos (solo pantallas anchas): la que toca crece desde su sitio hasta llenar la portada
+  const cartas = document.getElementById('heroCartas');
+  const conCartas = cartas && window.matchMedia('(min-width: 1100px)').matches;
+  let timer;
+  const pintaCartas = () => {
+    if (!conCartas) return;
+    const orden = [1, 2, 3].map(k => (current + k) % slides.length);
+    Promise.all(orden.map(i => loadSlide(slides[i]))).then(() => {
+      if (orden[0] !== (current + 1) % slides.length) return;
+      cartas.replaceChildren(...orden.map((i, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Ver foto ${i + 1} de ${slides.length}`);
+        b.style.setProperty('--k', k);
+        const im = new Image();
+        im.alt = '';
+        im.src = slides[i].querySelector('img').src;
+        b.append(im);
+        b.addEventListener('click', () => { ir(i, b); });
+        return b;
+      }));
+    });
+  };
+  const ir = (next, carta) => {
+    if (busy) return;
     busy = true;
-    const next = (current + 1) % slides.length;
     loadSlide(slides[next]).then(() => {
       slides.forEach(s => s.classList.remove('prev'));
       slides[current].classList.replace('active', 'prev');
       slides[next].classList.add('active');
+      if (carta && !reduceMotion && slides[next].animate) {
+        const c = carta.getBoundingClientRect(), h = heroSlides.getBoundingClientRect(), e = h.width / heroSlides.offsetWidth;
+        const caja = [c.top - h.top, h.right - c.right, h.bottom - c.bottom, c.left - h.left].map(v => `${Math.max(0, v / e).toFixed(1)}px`).join(' ');
+        slides[next].animate([{opacity: 1, clipPath: `inset(${caja} round 20px)`}, {opacity: 1, clipPath: 'inset(0px 0px 0px 0px round 0px)'}],
+          {duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)'});
+        slides[current].animate([{opacity: 1}, {opacity: 1}], {duration: 1100});
+      }
       current = next;
-      loadSlide(slides[(next + 1) % slides.length]);
+      if (conCartas) pintaCartas(); else loadSlide(slides[(next + 1) % slides.length]);
       busy = false;
     });
+    clearInterval(timer);
+    timer = setInterval(showNext, reduceMotion ? 9000 : 6000);
   };
-  loadSlide(slides[1]);
-  setInterval(showNext, reduceMotion ? 9000 : 6000);
+  const showNext = () => { if (!document.hidden) ir((current + 1) % slides.length, cartas && cartas.firstElementChild); };
+  if (conCartas) pintaCartas(); else loadSlide(slides[1]);
+  timer = setInterval(showNext, reduceMotion ? 9000 : 6000);
 }
 
-// House-cell map (ubicacion.html) - one numbered pin per .cell-card with data-lat/data-lng, plus the church.
+// House-cell map (ubicacion.html) - one numbered pin per .hg with data-lat/data-lng, plus the church.
 // Clicking a card flies the map to its pin; clicking a pin highlights its card. With WebGL it is a 3D globe
 // (MapLibre): satellite Earth from far away that fades into OpenStreetMap streets up close, flying from the planet
 // down to Milagro when it scrolls into view. Without WebGL it falls back to the flat Leaflet map.
@@ -258,12 +294,6 @@ const SATELLITE_SOURCE = {
   tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/g/{z}/{y}/{x}.jpg'],
   attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2021)'
 };
-// cell number badges: "Nº" label over a two-digit number (01, 02...)
-document.querySelectorAll('.cell-num').forEach(badge => {
-  const n = badge.textContent.trim();
-  badge.setAttribute('aria-label', `Célula ${n}`);
-  badge.innerHTML = `<small>Nº</small><b>${n.padStart(2, '0')}</b>`;
-});
 const cellsMapEl = document.getElementById('cellsMap');
 if (cellsMapEl && (window.maplibregl || window.L)) {
   const CHURCH = [-2.1495905, -79.5821205];
@@ -271,14 +301,14 @@ if (cellsMapEl && (window.maplibregl || window.L)) {
   const isPhone = () => window.matchMedia('(max-width:900px)').matches;
   const cells = [];
   const points = [CHURCH];
-  document.querySelectorAll('.cell-card').forEach(card => {
+  document.querySelectorAll('.hg').forEach(card => {
     if (!card.dataset.lat) return;
     const pos = [Number(card.dataset.lat), Number(card.dataset.lng)];
     // two cells sharing the exact same point: nudge the later pin ~20 m east so both numbers are visible
     while (points.some(p => Math.abs(p[0] - pos[0]) < 0.00005 && Math.abs(p[1] - pos[1]) < 0.00005)) pos[1] += 0.00018;
     const num = card.dataset.num;
-    const leader = card.querySelector('.cell-leader').textContent.trim();
-    const route = card.querySelector('.cell-go').href;
+    const leader = card.querySelector('.hg-lider').textContent.trim();
+    const route = card.querySelector('.hg-ir').href;
     points.push(pos);
     cells.push({card, pos, num, popup: `<strong>Célula #${num}</strong><br>${leader}<br>Viernes · 7:30 PM<br><a href="${route}" target="_blank" rel="noopener">Cómo llegar →</a>`});
   });
@@ -392,6 +422,28 @@ if (cellsMapEl && (window.maplibregl || window.L)) {
       });
     });
   };
+  // distancia en línea recta: al templo y, si la persona da permiso, a su casa (se calcula en su teléfono, no se envía)
+  const km = (a, b) => {
+    const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(x));
+  };
+  const lejos = d => d < 0.1 ? 'menos de 100 m' : d < 1 ? `${Math.round(d * 10) * 100} m` : `${d.toFixed(1).replace('.', ',')} km`;
+  cells.forEach(c => { c.casa = [Number(c.card.dataset.lat), Number(c.card.dataset.lng)]; c.card.querySelector('.hg-km').textContent = `A ${lejos(km(CHURCH, c.casa))} del templo`; });
+  const cerca = document.getElementById('hgCerca'), aviso = document.getElementById('hgAviso');
+  const avisa = t => { aviso.textContent = t; aviso.hidden = false; };
+  cerca?.addEventListener('click', () => {
+    if (!navigator.geolocation) return avisa('Tu navegador no permite buscar por ubicación. Elige una célula de la lista.');
+    avisa('Buscando la célula más cercana…');
+    navigator.geolocation.getCurrentPosition(p => {
+      const yo = [p.coords.latitude, p.coords.longitude];
+      const orden = cells.map(c => ({c, d: km(yo, c.casa)})).sort((a, b) => a.d - b.d);
+      const lista = document.getElementById('hgLista');
+      orden.forEach(({c, d}) => { c.card.querySelector('.hg-km').textContent = `A ${lejos(d)} de ti`; lista.appendChild(c.card); });
+      lista.scrollTop = 0;
+      avisa(`La más cercana es la célula ${orden[0].c.num}, con ${orden[0].c.card.querySelector('.hg-lider').textContent}.`);
+      orden[0].c.card.click();
+    }, () => avisa('No pudimos ver tu ubicación. Puedes elegir una célula de la lista.'), {timeout: 10000, maximumAge: 600000});
+  });
   // the 3D version waits until the map is near the screen so the trip from space is seen
   const cellsObserver = new IntersectionObserver((list) => {
     if (!list[0].isIntersecting) return;
@@ -696,7 +748,7 @@ if (svFlow) {
 // Video galleries (predicas.html): one video large in a glass panel and the rest as glass cards; clicking a card
 // plays it in the large player (the card is marked .is-current). The YouTube player goes through the same privacy
 // consent as every other embed (loadExternal). Markup: .pr2-feature with [data-sermon] parts + a .pr2-grid.
-// - "Mensajes que marcan la diferencia" (#sermonFeature): every live service the channel publishes shows up here on
+// - Latest services (#sermonFeature, home; predicas.html uses "Cine" below with the same list): every live service the channel publishes shows up here on
 //   its own. data/predicas.json is refreshed by a GitHub task (.github/workflows/predicas.yml).
 // - "Adoración en movimiento" (#danzaFeature): the dance videos are the plain links inside #danzaGrid (they stay as
 //   links if this script does not run); to add one, copy one of those <a class="video-card"> lines.
@@ -747,8 +799,100 @@ const videoGallery = (feature, grid, more, videos, first = 6) => {
   }
 };
 
+// los videos de danza son los enlaces de #danzaGrid; se leen aquí, antes de convertirlos en tarjetas
+const DANZAS = [...document.querySelectorAll('#danzaGrid a.video-card')].map(a => ({
+  id: (a.href.match(/[?&]v=([\w-]{6,})/) || [])[1],
+  title: a.querySelector('.video-card-title').textContent.trim().replace(/^Danza - /, ''),
+  kind: 'Danza', when: ''
+})).filter(v => v.id);
+
+// Cine (predicas.html, #cine): ventana de vidrio con buscador, filtros, mensaje principal, recientes y vistos.
+// Las fotos de las tarjetas son capturas del propio culto (cuadro 3 que genera YouTube), no la portada repetida.
+const cineGaleria = (cine, mensajes) => {
+  const videos = [...mensajes, ...DANZAS], total = mensajes.length; // las danzas van al final y solo salen en su pestaña
+  const c = n => cine.querySelector(`[data-c="${n}"]`);
+  const llano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const vistos = () => { try { return JSON.parse(localStorage.getItem('galilea-vistos')) || []; } catch (e) { return []; } };
+  const foto = (v, chica) => `<img src="https://i.ytimg.com/vi/${escHTML(v.id)}/${chica ? 'mq3' : 'hq720_3'}.jpg" data-id="${escHTML(v.id)}" alt="" loading="lazy">`;
+  const corta = v => v.when.replace(/^\S+ /, '').replace(/ de (\p{L}{3})\p{L}* de /u, ' $1 ');
+  const clase = v => v.kind === 'Danza' ? 'danza' : /santa cena/i.test(v.title) ? 'cena' : v.kind === 'Culto dominical' ? 'culto' : 'especial';
+  const NOMBRE = {cena: 'Santa Cena', culto: 'Domingo', especial: 'Especial', danza: 'Danza'};
+  let actual = 0, filtro = 'todos', todos = false;
+  const riel = document.querySelectorAll('.cine-riel [data-tab]');
+  const play = '<span class="cine-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>';
+  const tarjeta = i => { const v = videos[i]; return `<button type="button" class="cine-card" data-i="${i}">${foto(v)}<span class="cine-card-t"><small>${NOMBRE[clase(v)]}</small><strong>${escHTML(v.title)}</strong><em>${corta(v)}</em></span>${play}</button>`; };
+  const pintaLista = () => {
+    const mios = vistos().map(id => videos.findIndex(v => v.id === id)).filter(i => i >= 0).slice(0, 5);
+    c('titulo-lista').textContent = mios.length ? 'Vistos por ti' : 'Mensajes anteriores';
+    c('lista').innerHTML = (mios.length ? mios : mensajes.map((v, i) => i).slice(5, 10)).map(i => `<button type="button" data-i="${i}">${foto(videos[i], true)}<span><strong>${escHTML(videos[i].title)}</strong><small>${corta(videos[i])}</small></span>${play}</button>`).join('');
+  };
+  const pintaFila = () => {
+    const q = llano(cine.querySelector('.cine-buscar input').value.trim());
+    const libre = !q && filtro === 'todos';
+    let ids = videos.map((v, i) => i).filter(i => (filtro === 'todos' ? i < total : clase(videos[i]) === filtro) && (!q || llano(`${videos[i].title} ${videos[i].kind} ${videos[i].when}`).includes(q)));
+    // sin buscar: primero los mensajes con título propio, que dicen más que "Culto dominical"
+    if (libre && !todos) ids = ids.filter(i => i !== actual).sort((a, b) => (videos[a].title === 'Culto dominical' || clase(videos[a]) === 'cena') - (videos[b].title === 'Culto dominical' || clase(videos[b]) === 'cena'));
+    c('titulo-fila').textContent = libre ? (todos ? 'Todos los mensajes' : 'También te puede gustar') : filtro === 'danza' ? 'Adoración en movimiento' : ids.length === 1 ? '1 mensaje' : `${ids.length} mensajes`;
+    const cabe = todos || q ? ids : ids.slice(0, 4);
+    c('todos').hidden = !!q || (!todos && ids.length <= 4);
+    c('todos').textContent = todos ? 'Ver menos' : 'Ver todos';
+    c('todos').setAttribute('aria-expanded', todos);
+    c('fila').innerHTML = cabe.map(tarjeta).join('') || '<p class="cine-nada">No encontramos ese mensaje. Prueba con otra palabra.</p>';
+  };
+  const muestra = (i, ver) => {
+    actual = i;
+    const v = videos[i], url = `https://www.youtube.com/watch?v=${v.id}`;
+    const f = c('foto');
+    f.dataset.id = v.id; f.src = `https://i.ytimg.com/vi/${v.id}/hq720_3.jpg`;
+    const danza = i >= total;
+    c('aviso').textContent = v.badge || (danza ? 'Ministerio de danza' : 'Culto completo');
+    c('frase').textContent = danza ? 'Adoración en movimiento de nuestro ministerio de danza.' : 'Vuelve a ver la alabanza y la Palabra completas, cuando y donde quieras.';
+    c('fecha').hidden = danza;
+    c('tipo').textContent = NOMBRE[clase(v)];
+    c('fecha').textContent = v.when;
+    c('titulo').textContent = v.title;
+    c('yt').href = url;
+    c('wa').href = `https://wa.me/?text=${encodeURIComponent(`Mira ${danza ? 'esta danza' : 'este mensaje'} de Iglesia Galilea: ${v.title} ${url}`)}`;
+    c('ant').disabled = i === 0 || i === total; c('sig').disabled = i === total - 1 || i === videos.length - 1;
+    const caja = c('video');
+    caja.hidden = !ver; caja.innerHTML = '';
+    c('hero').classList.toggle('viendo', !!ver);
+    if (ver) {
+      caja.innerHTML = `<iframe data-consent-src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${escHTML(v.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      loadExternal(caja.querySelector('iframe'));
+      try { localStorage.setItem('galilea-vistos', JSON.stringify([v.id, ...vistos().filter(x => x !== v.id)].slice(0, 8))); } catch (e) {}
+      pintaLista();
+      const r = c('hero').getBoundingClientRect();
+      if (r.top < 80 || r.bottom > window.innerHeight) c('hero').scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    pintaFila();
+  };
+  // si YouTube no tiene la captura, se usa la portada del video
+  cine.addEventListener('error', e => { const m = e.target; if (m.dataset && m.dataset.id && !m.src.includes('hqdefault')) m.src = ytThumb(m.dataset.id); }, true);
+  cine.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) muestra(+b.dataset.i, true); });
+  c('ver').addEventListener('click', () => muestra(actual, true));
+  c('ant').addEventListener('click', () => muestra(actual - 1));
+  c('sig').addEventListener('click', () => muestra(actual + 1));
+  c('todos').addEventListener('click', () => { todos = !todos; pintaFila(); });
+  cine.querySelector('.cine-buscar input').addEventListener('input', pintaFila);
+  cine.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    filtro = b.dataset.f; todos = false;
+    cine.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    riel.forEach(a => a.classList.toggle('on', a.dataset.tab === (filtro === 'danza' ? 'danza' : 'todos')));
+    // al entrar o salir de Danza cambia también el video grande
+    if ((filtro === 'danza') !== (actual >= total)) muestra(filtro === 'danza' ? total : 0); else pintaFila();
+  }));
+  riel.forEach(a => a.addEventListener('click', e => { e.preventDefault(); cine.querySelector(`[data-f="${a.dataset.tab}"]`).click(); }));
+  c('recientes').innerHTML = videos.slice(0, 5).map((v, i) => `<button type="button" data-i="${i}">${foto(v)}<span><strong>${escHTML(v.title)}</strong><small>${corta(v)}</small></span>${play}</button>`).join('');
+  pintaLista();
+  muestra(0);
+  cine.hidden = false;
+};
+
 const sermonFeature = document.getElementById('sermonFeature');
-if (sermonFeature) {
+const cineEl = document.getElementById('cine');
+if (sermonFeature || cineEl) {
   // "🔴 ¡ESTAMOS EN VIVO! - CULTO DOMINICAL - SANTA CENA🔴" -> {title: 'Santa Cena', kind: 'Culto dominical'}
   const KEEP_CAPS = /(^|[^\p{L}])(dios|jesús|jesucristo|cristo|señor|espíritu santo|santa cena|jericó|galilea)(?=[^\p{L}]|$)/giu;
   const tidy = text => {
@@ -757,7 +901,7 @@ if (sermonFeature) {
     return t.replace(/^([¡¿"«]*)(\p{L})/u, (m, p, c) => p + c.toUpperCase());
   };
   const parse = raw => {
-    const parts = raw.replace(/\p{Extended_Pictographic}|️/gu, '').split(/\s+[-|–]\s+/).map(s => s.trim()).filter(Boolean);
+    const parts = raw.replace(/\p{Extended_Pictographic}|️/gu, '').replace(/ò/g, 'ó').replace(/Ò/g, 'Ó').split(/\s+[-|–]\s+/).map(s => s.trim()).filter(Boolean);
     let kind = '';
     const rest = parts.filter(p => {
       if (/^¡?\s*(estamos\s+)?en vivo\s*!?$/i.test(p)) return false;
@@ -776,26 +920,65 @@ if (sermonFeature) {
   fetch(`data/predicas.json?v=${Math.floor(Date.now() / 6e5)}`)
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(list => {
-      const videos = list.filter(v => v && v.id).map(v => ({id: v.id, ...parse(v.title), when: when(v.published)}));
+      const videos = list.filter(v => v && v.id).slice(0, Number(sermonFeature && sermonFeature.dataset.max) || 99).map(v => ({id: v.id, ...parse(v.title), when: when(v.published)}));
       if (!videos.length) return;
       // the newest video during service hours is the live itself
       const now = Date.now();
       const liveNow = now >= nextServiceStart(now) && now - new Date(list[0].published) < LIVE_DURATION + 3 * 3600e3;
       videos[0].badge = liveNow ? 'En vivo ahora' : 'Último culto';
-      videoGallery(sermonFeature, document.getElementById('sermonGrid'), document.getElementById('sermonMore'), videos);
+      if (cineEl) cineGaleria(cineEl, videos);
+      else videoGallery(sermonFeature, document.getElementById('sermonGrid'), document.getElementById('sermonMore'), videos);
     })
     .catch(() => { /* without the list, the "Ver todos los cultos" button still links to the channel */ });
+}
+
+// Podcast (podcast.html): episodios de data/podcast.json; con la lista vacía se queda el aviso "en camino"
+const podcastLista = document.getElementById('podcastLista');
+if (podcastLista) {
+  fetch(`data/podcast.json?v=${Math.floor(Date.now() / 6e5)}`).then(r => r.ok ? r.json() : []).then(list => {
+    const eps = list.filter(e => e && /^[\w-]{11}$/.test(e.id));
+    if (!eps.length) return;
+    podcastLista.innerHTML = eps.map(e => `<article class="pd-ep"><div class="pd-video"><iframe data-consent-src="https://www.youtube-nocookie.com/embed/${e.id}?rel=0" title="${escHTML(e.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><h3>${escHTML(e.title)}</h3></article>`).join('');
+    podcastLista.hidden = false;
+    document.getElementById('podcastPronto').hidden = true;
+    podcastLista.querySelectorAll('iframe').forEach(loadExternal);
+  }).catch(() => {});
+}
+
+// Reels de Facebook (index.html, nosotros.html): [data-reel="ID"] abre el video en una ventana, con permiso de contenido externo
+const reelBtns = document.querySelectorAll('[data-reel]');
+if (reelBtns.length) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'reel-dlg';
+  dlg.setAttribute('aria-label', 'Video de Facebook');
+  document.body.appendChild(dlg);
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-cerrar]')) dlg.close(); });
+  dlg.addEventListener('close', () => { dlg.innerHTML = ''; });
+  reelBtns.forEach(btn => btn.addEventListener('click', () => {
+    const url = `https://www.facebook.com/reel/${btn.dataset.reel}/`;
+    dlg.innerHTML = `<button type="button" class="reel-x" data-cerrar aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="reel-marco"><iframe data-consent-src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true&width=__W__&height=__H__" title="${escHTML(btn.dataset.titulo || 'Reel de Iglesia Galilea')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="reel-fb" href="${url}" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Ver en Facebook</a>`;
+    dlg.showModal();
+    // Facebook dibuja el video al tamaño que se le pide: se le pasa el del marco
+    const marco = dlg.querySelector('.reel-marco'), f = marco.firstElementChild;
+    f.dataset.consentSrc = f.dataset.consentSrc.replace('__W__', marco.clientWidth).replace('__H__', marco.clientHeight);
+    loadExternal(f);
+  }));
 }
 
 const danzaFeature = document.getElementById('danzaFeature');
 if (danzaFeature) {
   const grid = document.getElementById('danzaGrid');
-  const videos = [...grid.querySelectorAll('a.video-card')].map(a => ({
-    id: (a.href.match(/[?&]v=([\w-]{6,})/) || [])[1],
-    title: a.querySelector('.video-card-title').textContent.trim(),
-    kind: 'Danza'
-  })).filter(v => v.id);
-  if (videos.length) videoGallery(danzaFeature, grid, document.getElementById('danzaMore'), videos);
+  if (DANZAS.length) videoGallery(danzaFeature, grid, document.getElementById('danzaMore'), DANZAS);
+}
+
+// Próximo culto (ubicacion.html): "Hoy", "Mañana" o "En 4 días"
+const proximo = document.querySelector('[data-proximo-culto]');
+if (proximo) {
+  const dia = t => Math.floor((t + LIVE_OFFSET) / 864e5);
+  const n = dia(nextServiceStart(Date.now())) - dia(Date.now());
+  proximo.textContent = n <= 0 ? 'Es hoy' : n === 1 ? 'Es mañana' : `En ${n} días`;
 }
 
 // Home "Destacados" (index.html): hide highlights whose date has passed, keep only the next featured event,
@@ -846,17 +1029,14 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 }
 
-// Contact form (contacto.html and ingles.html) - opens WhatsApp with the message already written.
+// Contact form (contacto.html) - opens WhatsApp with the message already written.
 // Nothing is stored on the web: the person still has to press send in WhatsApp.
 const CONTACT_WHATSAPP = '593959009768';
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   const statusEl = document.getElementById('contactFormStatus');
-  const en = document.documentElement.lang.startsWith('en') || contactForm.dataset.lang === 'en';
-  const t = en
-    ? { hello: 'Hello, I am writing from the Galilea website.', nombre: 'Name', correo: 'Email', telefono: 'Phone', motivo: 'Subject', mensaje: 'Message', done: 'Your message is ready in WhatsApp: just press send. ', link: 'Did it not open? Tap here.' }
-    : { hello: 'Hola, escribo desde la página web de Galilea.', nombre: 'Nombre', correo: 'Correo', telefono: 'Teléfono', motivo: 'Motivo', mensaje: 'Mensaje', done: 'Tu mensaje está listo en WhatsApp: solo falta que presiones enviar. ', link: '¿No se abrió? Toca aquí.' };
+  const t = { hello: 'Hola, escribo desde la página web de Galilea.', nombre: 'Nombre', correo: 'Correo', telefono: 'Teléfono', motivo: 'Motivo', mensaje: 'Mensaje', done: 'Tu mensaje está listo en WhatsApp: solo falta que presiones enviar. ', link: '¿No se abrió? Toca aquí.' };
   contactForm.addEventListener('submit', function(e){
     e.preventDefault();
     const val = name => contactForm.elements[name].value.trim();
@@ -1476,6 +1656,15 @@ if (cmStage && !reduceMotion && 'IntersectionObserver' in window) {
   };
   new IntersectionObserver(([entry]) => { stageOn = entry.isIntersecting; flyJob(); }).observe(cmStage);
   scrollJobs.push(flyJob);
+}
+
+// Las fotos del muro (data-tarde) se descargan cuando ya falta poco para verlas: así el inicio abre rápido en el celular
+const tardias = document.querySelectorAll('img[data-tarde]');
+if (tardias.length) {
+  const trae = () => tardias.forEach(img => { img.src = img.dataset.tarde; });
+  const cuadro = document.getElementById('photoWall');
+  if (cuadro && 'IntersectionObserver' in window) new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); trae(); } }, {rootMargin: '700px 0px'}).observe(cuadro);
+  else trae();
 }
 
 // Photo wall: besides sliding on their own, the rows are pushed sideways (in opposite directions) by the scroll

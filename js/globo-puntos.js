@@ -1,5 +1,5 @@
 // Planeta de puntos (misiones.html y ubicacion.html), sobre fondo negro como Jóvenes.
-// Cada <canvas data-globe="hero|small" data-preset="misiones|ubicacion"> dibuja la Tierra con puntos (continentes de
+// Cada <canvas data-globe="hero|small|full" data-preset="misiones|ubicacion|inicio"> dibuja la Tierra con puntos (continentes de
 // img/mapa-puntos.svg, datos de Natural Earth en celdas de 2.4°) que gira despacio.
 //  - misiones: puntos blancos; arcos de luz salen de Milagro hacia las comunidades Sionas, Secoyas y Cofanes
 //    (Sucumbíos) y hacia otras naciones, con un punto de luz que viaja por cada arco.
@@ -40,7 +40,8 @@
   // color de los puntos y del brillo (r,g,b), lugares, arcos y hacia dónde mira la cámara en cada página
   const PRESETS = {
     misiones: {rgb: '255,255,255', places: PLACES, arcs: true, lon: -76, swing: 30},
-    ubicacion: {rgb: '150,190,255', places: CHURCH, arcs: false, lon: -72, swing: 12}
+    ubicacion: {rgb: '150,190,255', places: CHURCH, arcs: false, lon: -72, swing: 12},
+    inicio: {rgb: '150,190,255', places: [{...CHURCH[0], label: 'Iglesia Galilea'}], arcs: false, body: ['#123a86', '#061a45', '#020817']}
   };
   // arcos: [destino, ¿principal?]; los demás son simbólicos ("a las naciones")
   const ARCS = [
@@ -79,7 +80,7 @@
         st.cx = st.w / 2;
         st.cy = st.h * (st.w < 700 * st.dpr ? 0.75 : 0.62) + st.R;
       } else {
-        st.R = Math.min(st.w, st.h) / 2 * 0.97;
+        st.R = Math.min(st.w, st.h) / 2 * (kind === 'full' ? 0.86 : 0.97);
         st.cx = st.w / 2; st.cy = st.h / 2;
       }
     };
@@ -120,6 +121,11 @@
       // sea Sudamérica; se mece alrededor de Ecuador para que Milagro y los arcos siempre se vean
       lon0 = pre.lon + pre.swing * Math.sin(t * 0.06) + st.mx * 20 + st.scroll * 24;
       lat0 = -60 - st.my * 6 + st.scroll * 10;
+    } else if (kind === 'full') {
+      // da la vuelta completa (unos 40 s) y va más despacio cuando pasa por Ecuador
+      if (!st.t1) st.t1 = t; // empieza en Ecuador la primera vez que se ve
+      const a = (t - st.t1) * 0.157;
+      lon0 = -79.6 + (a - 0.82 * Math.sin(a)) / RAD; lat0 = 4;
     } else {
       lon0 = -79.6 + t * 9; lat0 = 8;
     }
@@ -134,7 +140,7 @@
     ctx.fillStyle = halo;
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fill();
     const body = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.55, R * 0.1, cx, cy, R);
-    body.addColorStop(0, '#1b1b1b'); body.addColorStop(0.7, '#060606'); body.addColorStop(1, '#000');
+    (pre.body || ['#1b1b1b', '#060606', '#000']).forEach((c, i) => body.addColorStop([0, 0.7, 1][i], c));
     ctx.fillStyle = body;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
     ctx.save();
@@ -193,10 +199,11 @@
       if (q[2] <= 0.05) continue;
       if (pl.beam) {
         // haz de luz que sube desde la marca, como un faro
-        const beam = ctx.createLinearGradient(q[0], q[1], q[0], q[1] - 150 * dpr);
+        const beam = ctx.createLinearGradient(q[0], q[1], q[0], q[1] - (kind === 'full' ? 70 : 150) * dpr);
         beam.addColorStop(0, rgba(0.85)); beam.addColorStop(1, rgba(0));
         ctx.fillStyle = beam;
-        ctx.fillRect(q[0] - 1.5 * dpr, q[1] - 150 * dpr, 3 * dpr, 150 * dpr);
+        const bh = (kind === 'full' ? 70 : 150) * dpr;
+        ctx.fillRect(q[0] - 1.5 * dpr, q[1] - bh, 3 * dpr, bh);
       }
       const pulse = (t * 0.8 + (pl === pre.places[0] ? 0 : 0.5)) % 1;
       ctx.strokeStyle = rgba(0.8 * (1 - pulse));
@@ -204,9 +211,9 @@
       ctx.beginPath(); ctx.arc(q[0], q[1], (4 + pulse * 16) * dpr, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(q[0], q[1], 3.4 * dpr, 0, Math.PI * 2); ctx.fill();
-      if (kind === 'hero' || pl === PLACES[0]) {
+      if (kind !== 'small' || pl === PLACES[0]) {
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        ctx.fillText(kind === 'hero' ? pl.label : 'Ecuador', q[0] + 10 * dpr, q[1] - 8 * dpr);
+        ctx.fillText(kind !== 'small' ? pl.label : 'Ecuador', q[0] + 10 * dpr, q[1] - 8 * dpr);
       }
     }
   }

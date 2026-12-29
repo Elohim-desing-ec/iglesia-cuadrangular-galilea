@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com https://www.facebook.com https://open.spotify.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ubicación | Iglesia Cuadrangular Galilea</title>
 <meta name="description" content="Dirección, mapa y cómo llegar a Iglesia Cuadrangular Galilea en Milagro, Guayas: Rosa Borja de Icaza, entre Pablo Echavarría y Alfredo Adum.">
@@ -22,12 +22,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261109j">
+<link rel="stylesheet" href="css/fonts.css?v=20261229k">
 <link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css" integrity="sha384-gNYNsUmuZqDYiT3gbirWTV5K7rt71RoveS/yXAaU09d4ZUmeDVTD3XoqB6uJAIFR" crossorigin="anonymous" referrerpolicy="no-referrer">
-<script src="js/navidad.js?v=20261224l"></script>
-<link rel="stylesheet" href="css/style.css?v=20261224l">
+<script src="js/navidad.js?v=20261229k"></script>
+<script src="js/tema.js?v=20261229k"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229k">
+<link rel="stylesheet" href="css/novedades.css?v=20261229k">
+<link rel="stylesheet" href="css/dia.css?v=20261229k">
 </head>
 <body>
 
@@ -43,7 +46,7 @@
           <a href="index.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Inicio <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown">
             <li><a href="nosotros.html"><i class="fa-solid fa-church"></i><span><strong>Nosotros</strong><small>Nuestra historia, pastores y líderes</small></span></a></li>
-            <li><a href="ingles.html"><i class="fa-solid fa-language"></i><span><strong>English</strong><small>Información para visitantes en inglés</small></span></a></li>
+            <li><a href="historia-cuadrangular.html"><i class="fa-solid fa-landmark"></i><span><strong>Historia Cuadrangular</strong><small>De Los Ángeles a Ecuador, desde 1923</small></span></a></li>
             <li class="dropdown-all"><a href="index.html"><i class="fa-solid fa-house"></i><span>Ir al inicio</span></a></li>
           </ul>
         </li>
@@ -55,15 +58,15 @@
           </ul>
         </li>
         <li class="has-dropdown has-dropdown-wide">
-          <a href="ministerios.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Ministerios <i class="fa-solid fa-chevron-down"></i></a>
+          <a href="comunidad.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Comunidad <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown dropdown-grid">
-            <li><a href="juventud.html"><i class="fa-solid fa-fire"></i><span><strong>Jóvenes</strong></span></a></li>
-            <li><a href="damas.html"><i class="fa-solid fa-person-dress"></i><span><strong>Damas</strong></span></a></li>
-            <li><a href="caballeros.html"><i class="fa-solid fa-person"></i><span><strong>Caballeros</strong></span></a></li>
-            <li><a href="escuela-biblica.html"><i class="fa-solid fa-book-bible"></i><span><strong>Escuela Bíblica</strong></span></a></li>
-            <li><a href="celulas.html"><i class="fa-solid fa-people-roof"></i><span><strong>Células Hogares</strong></span></a></li>
+            <li><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span><strong>Ministerios</strong></span></a></li>
             <li><a href="misiones.html"><i class="fa-solid fa-earth-americas"></i><span><strong>Misiones</strong></span></a></li>
-            <li class="dropdown-all"><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span>Ver todos los ministerios</span></a></li>
+            <li><a href="comunidad.html#anuncios"><i class="fa-solid fa-bullhorn"></i><span><strong>Anuncios importantes</strong></span></a></li>
+            <li><a href="comunidad.html#novedades"><i class="fa-solid fa-bolt"></i><span><strong>Novedades</strong></span></a></li>
+            <li><a href="alabanzas.html"><i class="fa-solid fa-music"></i><span><strong>Alabanzas e himnos</strong></span></a></li>
+            <li><a href="podcast.html"><i class="fa-solid fa-podcast"></i><span><strong>Podcast</strong></span></a></li>
+            <li class="dropdown-all"><a href="comunidad.html"><i class="fa-solid fa-people-group"></i><span>Ver toda la comunidad</span></a></li>
           </ul>
         </li>
         <li><a href="ubicacion.html" class="active">Ubicación</a></li>
@@ -80,52 +83,50 @@
   </div>
 </header>
 
-<!-- ===== UBICACIÓN: portada negra con el planeta de puntos azul centrado en Milagro (js/globo-puntos.js),
-     palabra gigante con la foto del templo, dirección y tarjetas flotantes ===== -->
-<section class="ms-hero ub-hero2">
-  <canvas class="ms-globe" data-globe="hero" data-preset="ubicacion" aria-hidden="true"></canvas>
-  <div class="container yv-hero-top">
-    <p class="yv-meta">Sede principal<br>Iglesia Galilea<br><span>Milagro, Guayas · Ecuador</span></p>
-    <div class="yv-pills"><span class="is-on">Domingo</span><span>10:00 AM</span></div>
-    <p class="yv-meta yv-meta-r">2°08′58″ S<br>79°34′56″ W</p>
-  </div>
-  <div class="ms-head">
-    <h1 class="yv-word" aria-label="Ubicación" style="--yv-fs:clamp(52px,12.8vw,222px);--yv-fs-m:12vw">
-      <span>U</span><span>B</span><span>I</span><span class="yv-gap"><img src="fotos/usadas/portada/iglesia.jpg" alt=""></span><span>C</span><span>A</span><span>C</span><span>I</span><span>Ó</span><span>N</span>
-    </h1>
-    <p class="ms-tag">Rosa Borja de Icaza, <em>entre Pablo Echavarría y Alfredo Adum</em></p>
-    <div class="ms-actions">
-      <a class="yv-pill-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.1495905,-79.5821205" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      <a class="ms-ghost" href="#celulas"><i class="fa-solid fa-house-chimney"></i> Células cerca de ti</a>
+<!-- ===== UBICACIÓN: "MILAGRO" gigante detrás del templo recortado (iglesia-corte.webp) y franja de vidrio con lo esencial ===== -->
+<section class="page-banner uc-hero">
+  <span class="uc-cielo" aria-hidden="true"></span>
+  <span class="uc-palabra" aria-hidden="true">MILAGRO</span>
+  <img class="uc-templo" src="fotos/usadas/portada/iglesia-corte.webp" alt="Fachada de Iglesia Cuadrangular Galilea iluminada de noche, con la cruz encendida" width="1440" height="724" fetchpriority="high">
+  <div class="container">
+    <div class="uc-txt">
+      <h1>Aquí está <span>tu casa</span></h1>
+      <p class="pb-sub">Rosa Borja de Icaza, entre Pablo Echavarría y Alfredo Adum.</p>
+      <div class="uc-btns">
+        <a class="btn btn-accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.1495905,-79.5821205" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
+        <a class="btn uc-claro" href="#celulas"><i class="fa-solid fa-house-chimney"></i> Células cerca de ti</a>
+      </div>
     </div>
-  </div>
-  <div class="ms-chip ms-chip-1 ub-chip-photo"><img src="fotos/usadas/portada/iglesia.jpg" alt=""><div><small>Destino</small><strong>Iglesia Galilea</strong></div></div>
-  <div class="ms-chip ms-chip-2"><span><i class="fa-solid fa-clock"></i></span><div><small>Culto dominical</small><strong>Domingo · 10:00 AM</strong></div></div>
-  <div class="ms-chip ms-chip-3"><span><i class="fa-solid fa-car"></i></span><div><small>Estacionamiento</small><strong>Sin costo</strong></div></div>
-  <div class="container yv-hero-bottom">
-    <div class="breadcrumb"><a href="index.html">Inicio</a><i class="fa-solid fa-chevron-right"></i><span>Ubicación</span></div>
-    <p class="ms-note">Milagro · Guayas · Ecuador</p>
+    <ul class="uc-franja">
+      <li><small>Culto dominical</small><strong>Domingo 10:00 AM</strong></li>
+      <li><small>Estacionamiento</small><strong>Sin costo</strong></li>
+      <li><small>Células hogares</small><strong>Viernes 7:30 PM</strong></li>
+    </ul>
   </div>
 </section>
 
-<!-- ===== UBICACION: datos en lista minimalista + globo 3D satelital ===== -->
-<section class="section-pad ub-noir" id="ubicacion">
+<!-- ===== SEDE PRINCIPAL: tablero con dirección, globo 3D, próximo culto y cómo llegar ===== -->
+<section class="section-pad ub-noir sd-sec" id="ubicacion">
   <div class="container">
-    <div class="about-grid">
-      <div class="reveal">
-        <div class="eyebrow">Sede principal</div>
-        <h2 class="section-title">Te esperamos en <span>Milagro</span></h2>
-        <p class="section-desc">Contamos con un equipo de bienvenida listo para recibirte. Así nos ubicas:</p>
-        <ul class="ub-list">
-          <li><i class="fa-solid fa-location-dot"></i><div><small>Dirección</small><strong>Rosa Borja de Icaza, entre Pablo Echavarría y Alfredo Adum</strong></div></li>
-          <li><i class="fa-regular fa-clock"></i><div><small>Culto dominical</small><strong>Domingo · 10:00 AM</strong></div></li>
-          <li><i class="fa-solid fa-car"></i><div><small>Estacionamiento</small><strong>Disponible sin costo para todos los visitantes</strong></div></li>
-        </ul>
-        <div class="ub-btns">
-          <a href="https://maps.app.goo.gl/BS41eaCGVGgSNyBaA" target="_blank" rel="noopener" class="btn btn-accent"><i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps</a>
-          <a href="contacto.html" class="ms-ghost"><i class="fa-solid fa-comment"></i> ¿Tienes dudas?</a>
+    <div class="sd-cab reveal">
+      <div><div class="eyebrow">Sede principal</div>
+      <h2 class="section-title">Te esperamos en <span>Milagro</span></h2></div>
+      <p class="section-desc">Un equipo de bienvenida te recibe en la puerta. Aquí tienes todo para llegar sin perderte.</p>
+    </div>
+    <div class="sd-tab">
+      <article class="sd-dir reveal">
+        <img src="fotos/usadas/portada/iglesia.jpg" alt="Fachada de Iglesia Galilea de noche" loading="lazy" width="1440" height="960">
+        <div>
+          <small>Dirección</small>
+          <h3>Rosa Borja de Icaza</h3>
+          <p>Entre Pablo Echavarría y Alfredo Adum. Milagro, Guayas, Ecuador.</p>
+          <div class="sd-btns">
+            <a class="btn btn-accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.1495905,-79.5821205" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Google Maps</a>
+            <a class="btn sd-vidrio" href="https://waze.com/ul?ll=-2.1495905,-79.5821205&amp;navigate=yes" target="_blank" rel="noopener"><i class="fa-brands fa-waze"></i> Waze</a>
+          </div>
         </div>
-      </div>
+      </article>
+      <div class="sd-globo">
       <!-- Globo 3D (MapLibre + imagen satelital Sentinel-2 cloudless de EOX). js/script.js lo crea al entrar en pantalla;
            si el navegador no tiene WebGL, se reemplaza por el mapa de Google de abajo (data-fallback). -->
       <div class="globe-card reveal">
@@ -135,6 +136,30 @@
         <button type="button" class="globe-btn" id="globeFocus"><i class="fa-solid fa-location-crosshairs"></i> <span>Acercar a la iglesia</span></button>
         <span class="globe-hint"><i class="fa-regular fa-hand-pointer"></i> Arrastra para girar el mundo</span>
       </div>
+      </div>
+      <article class="sd-culto reveal">
+        <small>Próximo culto</small>
+        <strong data-proximo-culto>Domingo</strong>
+        <span>10:00 AM · Entrada libre</span>
+        <a href="horarios.html">Ver toda la semana <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+      <article class="sd-caja reveal">
+        <i class="fa-solid fa-car" aria-hidden="true"></i>
+        <h3>Estacionamiento</h3>
+        <p>Disponible sin costo para todos los visitantes.</p>
+      </article>
+      <article class="sd-caja reveal">
+        <i class="fa-solid fa-child-reaching" aria-hidden="true"></i>
+        <h3>Vienes con niños</h3>
+        <p>Galilea Kids los recibe durante el culto del domingo.</p>
+      </article>
+      <article class="sd-caja sd-comparte reveal">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+        <h3>Invita a alguien</h3>
+        <p>Envíale la ubicación en un toque.</p>
+        <div><a href="https://wa.me/?text=Te%20invito%20a%20Iglesia%20Cuadrangular%20Galilea%2C%20en%20Milagro%3A%20Rosa%20Borja%20de%20Icaza%2C%20entre%20Pablo%20Echavarr%C3%ADa%20y%20Alfredo%20Adum.%20Domingo%2010%3A00%20AM.%20https%3A//maps.app.goo.gl/BS41eaCGVGgSNyBaA" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <button type="button" class="copy-btn" data-copy="Iglesia Cuadrangular Galilea. Rosa Borja de Icaza, entre Pablo Echavarría y Alfredo Adum, Milagro, Ecuador. https://maps.app.goo.gl/BS41eaCGVGgSNyBaA"><i class="fa-regular fa-copy"></i> Copiar</button></div>
+      </article>
     </div>
   </div>
 </section>
@@ -163,100 +188,65 @@
   <img src="" alt="">
 </div>
 
-<!-- ===== CELULAS HOGARES =====
-     Cada célula es un <article class="cell-card">. data-lat / data-lng ponen el marcador en el mapa;
-     el botón "Cómo llegar" abre la ruta en Google Maps hasta esas coordenadas. -->
+<!-- ===== CÉLULAS HOGARES: un solo panel, mapa y lista unidos.
+     Cada célula es un <article class="hg">: data-lat / data-lng ponen el marcador; js/script.js calcula la distancia al templo
+     y, si la persona lo permite, cuál le queda más cerca (la ubicación no sale de su teléfono). ===== -->
 <section class="section-pad cells ub-noir" id="celulas">
   <div class="container">
-    <div class="section-head center reveal">
-      <div class="eyebrow">Células hogares</div>
-      <h2 class="section-title">Hay un hogar <span>cerca de ti</span></h2>
-      <p class="section-desc">Cada viernes a las 7:30 PM nos reunimos en casas de hermanos en distintos sectores de Milagro. Toca una célula para verla en el mapa.</p>
+    <div class="sd-cab reveal">
+      <div><div class="eyebrow">Células hogares</div>
+      <h2 class="section-title">Hay un hogar <span>cerca de ti</span></h2></div>
+      <p class="section-desc">Cada viernes a las 7:30 PM abrimos las puertas de ocho casas en Milagro para orar, compartir la Palabra y conocernos.</p>
     </div>
-    <div class="cells-layout">
-      <div class="cells-map-wrap reveal">
-        <div id="cellsMap" class="cells-map" role="region" aria-label="Mapa de células hogares"></div>
-        <div class="cells-legend">
-          <span><i class="cell-dot"></i> Célula hogar</span>
-          <span><i class="cell-dot cell-dot-church"></i> Templo Galilea</span>
-          <span><i class="fa-regular fa-clock"></i> Viernes · 7:30 PM</span>
+    <div class="hg-panel reveal">
+      <div class="hg-mapa"><div id="cellsMap" class="cells-map" role="region" aria-label="Mapa de células hogares"></div></div>
+      <div class="hg-lado">
+        <div class="hg-cab">
+          <div><strong>8 hogares</strong><small>Viernes · 7:30 PM</small></div>
+          <button type="button" id="hgCerca"><i class="fa-solid fa-location-crosshairs"></i> <span>¿Cuál me queda cerca?</span></button>
+        </div>
+        <p class="hg-aviso" id="hgAviso" role="status" hidden></p>
+        <div class="hg-lista" id="hgLista">
+        <article class="hg" data-num="1" data-lat="-2.184591" data-lng="-79.618083">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 1 en el mapa"><b>01</b><span><strong class="hg-lider">Hno. Leonardo Macías</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.184591,-79.618083" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 1" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="2" data-lat="-2.147901" data-lng="-79.583765">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 2 en el mapa"><b>02</b><span><strong class="hg-lider">Hna. Carmen Lucio</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.147901,-79.583765" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 2" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="3" data-lat="-2.15163" data-lng="-79.585101">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 3 en el mapa"><b>03</b><span><strong class="hg-lider">Hna. Patricia Llerena</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.15163,-79.585101" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 3" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="4" data-lat="-2.155937" data-lng="-79.581713">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 4 en el mapa"><b>04</b><span><strong class="hg-lider">Hna. Isabel Pincay</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.155937,-79.581713" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 4" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="5" data-lat="-2.149483" data-lng="-79.582443">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 5 en el mapa"><b>05</b><span><strong class="hg-lider">Hna. Marianela Bejarano</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.149483,-79.582443" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 5" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="6" data-lat="-2.149483" data-lng="-79.582443">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 6 en el mapa"><b>06</b><span><strong class="hg-lider">Hno. Efrem Duarte</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.149483,-79.582443" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 6" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="7" data-lat="-2.146416" data-lng="-79.584329">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 7 en el mapa"><b>07</b><span><strong class="hg-lider">Hna. María Barahona</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.146416,-79.584329" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 7" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
+        <article class="hg" data-num="8" data-lat="-2.146416" data-lng="-79.584329">
+          <button type="button" class="hg-ver" aria-label="Ver la célula 8 en el mapa"><b>08</b><span><strong class="hg-lider">Hno. Marcos Gutierres</strong><small class="hg-km">Milagro</small></span></button>
+          <a class="hg-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.146416,-79.584329" target="_blank" rel="noopener" aria-label="Cómo llegar a la célula 8" title="Cómo llegar"><i class="fa-solid fa-diamond-turn-right"></i></a>
+        </article>
         </div>
       </div>
-      <div class="cells-list reveal">
-      <article class="cell-card" data-num="1" data-lat="-2.184591" data-lng="-79.618083">
-        <div class="cell-num">1</div>
-        <div class="cell-body">
-          <h3>Célula #1</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hno. Leonardo Macías</p>
-          <p class="cell-tag">¡Hay un hogar cerca de ti! <strong>Encuentra tu célula.</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.184591,-79.618083" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="2" data-lat="-2.147901" data-lng="-79.583765">
-        <div class="cell-num">2</div>
-        <div class="cell-body">
-          <h3>Célula #2</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hna. Carmen Lucio</p>
-          <p class="cell-tag">Menos distancia, más comunidad. <strong>¡Acompáñanos!</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.147901,-79.583765" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="3" data-lat="-2.15163" data-lng="-79.585101">
-        <div class="cell-num">3</div>
-        <div class="cell-body">
-          <h3>Célula #3</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hna. Patricia Llerena</p>
-          <p class="cell-tag">Un lugar para crecer en familia. <strong>Te esperamos.</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.15163,-79.585101" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="4" data-lat="-2.155937" data-lng="-79.581713">
-        <div class="cell-num">4</div>
-        <div class="cell-body">
-          <h3>Célula #4</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hna. Isabel Pincay</p>
-          <p class="cell-tag">Cerca de tu casa, cerca de Dios. <strong>¡Súmate hoy!</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.155937,-79.581713" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="5" data-lat="-2.149483" data-lng="-79.582443">
-        <div class="cell-num">5</div>
-        <div class="cell-body">
-          <h3>Célula #5</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hna. Marianela Bejarano</p>
-          <p class="cell-tag">No pases la semana a solas; <strong>hay una célula para ti.</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.149483,-79.582443" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="6" data-lat="-2.149483" data-lng="-79.582443">
-        <div class="cell-num">6</div>
-        <div class="cell-body">
-          <h3>Célula #6</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hno. Efrem Duarte</p>
-          <p class="cell-tag">Palabra y buena compañía. <strong>Encuentra tu grupo.</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.149483,-79.582443" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="7" data-lat="-2.146416" data-lng="-79.584329">
-        <div class="cell-num">7</div>
-        <div class="cell-body">
-          <h3>Célula #7</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hna. María Barahona</p>
-          <p class="cell-tag">Tu próxima gran amistad está <strong>en una célula hogar.</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.146416,-79.584329" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      <article class="cell-card" data-num="8" data-lat="-2.146416" data-lng="-79.584329">
-        <div class="cell-num">8</div>
-        <div class="cell-body">
-          <h3>Célula #8</h3>
-          <p class="cell-leader"><i class="fa-solid fa-house-user"></i> Hno. Marcos Gutierres</p>
-          <p class="cell-tag">Iglesia en casa. <strong>¡Busca la ubicación más cercana!</strong></p>
-        </div>
-        <a class="cell-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=-2.146416,-79.584329" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar</a>
-      </article>
-      </div>
     </div>
+    <ul class="hg-datos reveal">
+      <li><strong>¿Qué se hace?</strong><span>Oramos, leemos la Biblia y conversamos en un grupo pequeño.</span></li>
+      <li><strong>¿Quién puede ir?</strong><span>Todos. Puedes llegar solo, con amigos o con tu familia.</span></li>
+      <li><strong>¿Primera vez?</strong><span><a href="https://wa.me/593959009768?text=Hola%20Pastor%20V%C3%ADctor%2C%20quiero%20visitar%20una%20c%C3%A9lula%20hogar.%20%C2%BFCu%C3%A1l%20me%20recomienda%3F" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y avisamos al líder para que te espere.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -335,7 +325,8 @@
         <ul class="footer-links">
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="horarios.html">Horarios</a></li>
-          <li><a href="ministerios.html">Ministerios</a></li>
+          <li><a href="historia-cuadrangular.html">Historia Cuadrangular</a></li>
+          <li><a href="comunidad.html">Comunidad</a></li>
           <li><a href="ubicacion.html">Ubicación</a></li>
           <li><a href="eventos.html">Eventos</a></li>
           <li><a href="predicas.html">Prédicas</a></li>
@@ -352,10 +343,10 @@
       <div>
         <h4>Horarios</h4>
         <ul class="footer-hours">
-          <li><span>Domingo</span><span>9:00 &amp; 11:30 AM</span></li>
-          <li><span>Miércoles</span><span>7:00 PM</span></li>
-          <li><span>Viernes (Jóvenes)</span><span>7:30 PM</span></li>
-          <li><span>Oficina</span><span>Lun - Vie</span></li>
+          <li><span>Domingo</span><span>10:00 AM</span></li>
+          <li><span>Miércoles</span><span>7:30 PM</span></li>
+          <li><span>Viernes (Células)</span><span>7:30 PM</span></li>
+          <li><span>Sábado (Jóvenes)</span><span>7:30 PM</span></li>
         </ul>
       </div>
     </div>
@@ -370,9 +361,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js" integrity="sha384-1qC0PnXk2fgMDybOtZF1ui4LM5Sxm7o0TbEkwfxTTVdlZvuNENNGCKUub7d644HP" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="js/script.js?v=20261224l"></script>
-<script src="js/globo-puntos.js?v=20261116g"></script>
-<script src="js/asistente.js?v=20261224l"></script>
+<script src="js/script.js?v=20261229k"></script>
+<script src="js/globo-puntos.js?v=20261229k"></script>
+<script src="js/asistente.js?v=20261229k"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

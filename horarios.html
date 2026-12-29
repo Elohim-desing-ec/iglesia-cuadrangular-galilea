@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com https://www.facebook.com https://open.spotify.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Horarios | Iglesia Cuadrangular Galilea</title>
 <meta name="description" content="Horarios de cultos, oración, células y jóvenes de Iglesia Cuadrangular Galilea en Milagro, Ecuador. Culto dominical a las 10:00 AM.">
@@ -22,10 +22,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261109j">
+<link rel="stylesheet" href="css/fonts.css?v=20261229k">
 <link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261224l"></script>
-<link rel="stylesheet" href="css/style.css?v=20261224l">
+<script src="js/navidad.js?v=20261229k"></script>
+<script src="js/tema.js?v=20261229k"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229k">
+<link rel="stylesheet" href="css/novedades.css?v=20261229k">
+<link rel="stylesheet" href="css/dia.css?v=20261229k">
 </head>
 <body>
 
@@ -41,7 +44,7 @@
           <a href="index.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Inicio <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown">
             <li><a href="nosotros.html"><i class="fa-solid fa-church"></i><span><strong>Nosotros</strong><small>Nuestra historia, pastores y líderes</small></span></a></li>
-            <li><a href="ingles.html"><i class="fa-solid fa-language"></i><span><strong>English</strong><small>Información para visitantes en inglés</small></span></a></li>
+            <li><a href="historia-cuadrangular.html"><i class="fa-solid fa-landmark"></i><span><strong>Historia Cuadrangular</strong><small>De Los Ángeles a Ecuador, desde 1923</small></span></a></li>
             <li class="dropdown-all"><a href="index.html"><i class="fa-solid fa-house"></i><span>Ir al inicio</span></a></li>
           </ul>
         </li>
@@ -53,15 +56,15 @@
           </ul>
         </li>
         <li class="has-dropdown has-dropdown-wide">
-          <a href="ministerios.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Ministerios <i class="fa-solid fa-chevron-down"></i></a>
+          <a href="comunidad.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Comunidad <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown dropdown-grid">
-            <li><a href="juventud.html"><i class="fa-solid fa-fire"></i><span><strong>Jóvenes</strong></span></a></li>
-            <li><a href="damas.html"><i class="fa-solid fa-person-dress"></i><span><strong>Damas</strong></span></a></li>
-            <li><a href="caballeros.html"><i class="fa-solid fa-person"></i><span><strong>Caballeros</strong></span></a></li>
-            <li><a href="escuela-biblica.html"><i class="fa-solid fa-book-bible"></i><span><strong>Escuela Bíblica</strong></span></a></li>
-            <li><a href="celulas.html"><i class="fa-solid fa-people-roof"></i><span><strong>Células Hogares</strong></span></a></li>
+            <li><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span><strong>Ministerios</strong></span></a></li>
             <li><a href="misiones.html"><i class="fa-solid fa-earth-americas"></i><span><strong>Misiones</strong></span></a></li>
-            <li class="dropdown-all"><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span>Ver todos los ministerios</span></a></li>
+            <li><a href="comunidad.html#anuncios"><i class="fa-solid fa-bullhorn"></i><span><strong>Anuncios importantes</strong></span></a></li>
+            <li><a href="comunidad.html#novedades"><i class="fa-solid fa-bolt"></i><span><strong>Novedades</strong></span></a></li>
+            <li><a href="alabanzas.html"><i class="fa-solid fa-music"></i><span><strong>Alabanzas e himnos</strong></span></a></li>
+            <li><a href="podcast.html"><i class="fa-solid fa-podcast"></i><span><strong>Podcast</strong></span></a></li>
+            <li class="dropdown-all"><a href="comunidad.html"><i class="fa-solid fa-people-group"></i><span>Ver toda la comunidad</span></a></li>
           </ul>
         </li>
         <li><a href="ubicacion.html">Ubicación</a></li>
@@ -198,6 +201,18 @@
       <a href="predicas.html" class="btn btn-dark"><i class="fa-brands fa-youtube"></i> Ver prédicas en YouTube</a>
       <a href="predicas.html#envivo" class="btn btn-accent"><i class="fa-solid fa-tower-broadcast"></i> Transmisión en vivo</a>
     </div>
+  </div>
+</section>
+
+<!-- ===== AGENDA: calendario con todos los servicios y eventos. Se edita en js/agenda-datos.js ===== -->
+<section class="section-pad nv-sec" id="agenda">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Agenda</div>
+      <h2 class="section-title">Tu semana <span>con Galilea</span></h2>
+      <p class="section-desc">Toca un día para ver qué hay. Guárdalo en tu calendario para que te avise, o compártelo por WhatsApp.</p>
+    </div>
+    <div data-agenda><p class="agd-sin">Domingo 10:00 AM · Lunes, martes, miércoles, viernes y sábado 7:30 PM. <a href="horarios.html">Ver horarios</a></p></div>
   </div>
 </section>
 
@@ -467,7 +482,8 @@
         <ul class="footer-links">
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="horarios.html">Horarios</a></li>
-          <li><a href="ministerios.html">Ministerios</a></li>
+          <li><a href="historia-cuadrangular.html">Historia Cuadrangular</a></li>
+          <li><a href="comunidad.html">Comunidad</a></li>
           <li><a href="ubicacion.html">Ubicación</a></li>
           <li><a href="eventos.html">Eventos</a></li>
           <li><a href="predicas.html">Prédicas</a></li>
@@ -500,8 +516,10 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261224l"></script>
-<script src="js/asistente.js?v=20261224l"></script>
+<script src="js/agenda-datos.js?v=20261229k"></script>
+<script src="js/agenda.js?v=20261229k"></script>
+<script src="js/script.js?v=20261229k"></script>
+<script src="js/asistente.js?v=20261229k"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

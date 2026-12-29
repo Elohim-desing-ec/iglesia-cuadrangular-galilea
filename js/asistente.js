@@ -322,7 +322,7 @@
         return (ev ? `El próximo es la <strong>${ev.titulo}</strong>: ${ev.cuando}, en ${ev.lugar}.<br><br>` : '') +
           'Si quieres bautizarte, conversa con nuestros pastores para prepararte:' + botonesPastores('Hola, quisiera información para bautizarme.');
       }},
-    {id: 'eventos', claves: ['evento', 'eventos', 'actividad', 'actividades', 'vigilia', '~proximo', '~proxima', 'programa', 'agenda', 'podcast', 'misionero', 'campamento', 'festival'],
+    {id: 'eventos', claves: ['evento', 'eventos', 'actividad', 'actividades', 'vigilia', '~proximo', '~proxima', 'programa', 'agenda', 'misionero', 'campamento', 'festival'],
       responder: () => {
         const lista = proximosEventos();
         if (!lista.length) return `Pronto anunciaremos nuevos eventos. ${btn('eventos.html', 'fa-solid fa-calendar-days', 'Ver eventos', false)}`;
@@ -340,11 +340,21 @@
         o al correo <a href="mailto:${DATOS.correo}">${DATOS.correo}</a>.<div class="ag-links">${btn('contacto.html', 'fa-solid fa-envelope', 'Ir a contacto', false)}</div>`},
     {id: 'creencias', claves: ['creen', 'creencia', 'creencias', 'doctrina', 'en que creen', 'cuadrangular', 'evangelio', 'religion', 'catolic', 'denominacion'],
       responder: () => `Somos parte de la <strong>Iglesia del Evangelio Cuadrangular del Ecuador</strong>. Proclamamos cuatro verdades fundamentales: Jesucristo <strong>Salva</strong>, <strong>Bautiza</strong> con el Espíritu Santo, <strong>Sana</strong> y <strong>Viene Pronto</strong>. Somos una familia de fe, no una religión.
-        <div class="ag-links">${btn('nosotros.html', 'fa-solid fa-church', 'Conoce nuestra historia', false)}</div>`},
+        <div class="ag-links">${btn('nosotros.html', 'fa-solid fa-church', 'Conoce nuestra historia', false)}${btn('historia-cuadrangular.html', 'fa-solid fa-landmark', 'Historia Cuadrangular', false)}</div>`},
+    {id: 'historia', claves: ['historia', 'historia cuadrangular', 'fundadora', 'aimee', 'mcpherson', 'foursquare', 'presidentes'],
+      responder: () => `La Iglesia Cuadrangular nació en Los Ángeles en 1923 y llegó a Ecuador en 1956.
+        <div class="ag-links">${btn('historia-cuadrangular.html', 'fa-solid fa-landmark', 'Historia Cuadrangular', false)}${btn('nosotros.html', 'fa-solid fa-church', 'Historia de Galilea', false)}</div>`},
+    {id: 'comunidad', claves: ['comunidad', 'novedades', 'novedad', 'anuncios', 'anuncio'],
+      responder: () => `En Comunidad están los ministerios, las misiones, los anuncios importantes y las novedades:
+        <div class="ag-links">${btn('comunidad.html#anuncios', 'fa-solid fa-bullhorn', 'Anuncios', false)}${btn('comunidad.html#novedades', 'fa-solid fa-bolt', 'Novedades', false)}${btn('ministerios.html', 'fa-solid fa-people-group', 'Ministerios', false)}</div>`},
+    {id: 'alabanzas', claves: ['alabanza', 'alabanzas', 'himno', 'himnos', 'cancion', 'canciones', 'musica', 'spotify', 'letra'],
+      responder: () => `Tenemos listas de Spotify y letras de himnos para adorar en casa:
+        <div class="ag-links">${btn('alabanzas.html', 'fa-solid fa-music', 'Alabanzas e himnos', false)}</div>`},
+    {id: 'podcast', claves: ['podcast', 'episodio', 'episodios'],
+      responder: () => `Nuestro podcast está en camino. Aquí avisaremos cuando salga el primer episodio:
+        <div class="ag-links">${btn('podcast.html', 'fa-solid fa-podcast', 'Podcast', false)}</div>`},
     {id: 'animo', claves: ['versiculo', 'biblia', 'palabra de dios', 'animo', 'me siento mal', 'estoy mal', 'consuelo', 'triste', 'tristeza', 'preocupado', 'preocupada', 'ansiedad', 'ansioso', 'miedo', '~solo', '~sola', 'deprimido', 'deprimida', '~dificil', '~problema'],
       responder: async () => `Aquí tienes una palabra para ti:${await versiculo()}Si quieres que oremos contigo, escríbele a nuestros pastores:${botonesPastores('Hola, quisiera que oren por mí.')}`},
-    {id: 'ingles', claves: ['english', 'ingles', 'speak english', 'in english'],
-      responder: () => `We have a page in English with everything you need! ${btn('ingles.html', 'fa-solid fa-language', 'English page', false)}`},
   ];
 
   const SUGERENCIAS = ['Horarios', '¿Dónde están?', 'Próximos eventos', 'Células', 'Ofrendas', 'En vivo', '¿Cómo ser salvo?', 'Versículos sobre la paz', 'Juan 3:16', 'Pedir oración', 'Un versículo'];

@@ -14,9 +14,12 @@ ofrendas en línea se cobran con **PayPhone**.
 |---|---|---|
 | Inicio | `index.html` | Intro de bienvenida, portada con fotos, destacados, anuncios, sobre nosotros, muro de fotos, próximos eventos, testimonios, accesos rápidos |
 | Nosotros | `nosotros.html` | Misión, historia, departamentos, pastores y líderes |
-| English | `ingles.html` | Información para visitantes en inglés y formulario de contacto |
 | Horarios | `horarios.html` | Servicios de la semana y próximos eventos |
 | Eventos | `eventos.html` | Próximo evento con cuenta regresiva, anuncios (pósters), agenda, series de prédicas, eventos realizados |
+| Historia Cuadrangular | `historia-cuadrangular.html` | Historia mundial y de Ecuador, con fuentes |
+| Comunidad | `comunidad.html` | Ministerios, misiones, anuncios importantes y novedades |
+| Alabanzas e himnos | `alabanzas.html` | Listas de Spotify y letras de himnos de dominio público |
+| Podcast | `podcast.html` | Episodios (salen de `data/podcast.json`) |
 | Ministerios | `ministerios.html` | Todos los ministerios |
 | ↳ Jóvenes, Damas, Caballeros, Escuela Bíblica, Células, Misiones | `juventud.html`, `damas.html`, `caballeros.html`, `escuela-biblica.html`, `celulas.html`, `misiones.html` | Página de cada ministerio (estilo editorial oscuro) |
 | Grupos | `grupos.html` | Células hogares, damas, caballeros, parejas y escuela bíblica |
@@ -29,7 +32,7 @@ ofrendas en línea se cobran con **PayPhone**.
 | Error 404 | `404.html` | Página no encontrada |
 
 El menú (arriba) y el pie de página se repiten en todas las páginas: **si agregas una página o un enlace, cámbialo en
-los 21 archivos `.html`**.
+todos los archivos `.html`**.
 
 ---
 
@@ -42,7 +45,7 @@ los 21 archivos `.html`**.
 │   └── fonts.css          tipografías Poppins e Inter, servidas desde fonts/
 ├── js/
 │   ├── script.js          todo el comportamiento del sitio (menú, animaciones, formularios, galerías…)
-│   ├── intro.js           la intro de bienvenida del inicio
+│   ├── intro.js           la intro 2027 del inicio (el mensaje cambia solo según la fecha)
 │   ├── payphone.js        la caja de pago de PayPhone (ofrendas)
 │   ├── asistente.js       el chat "Asistente Galilea" (respuestas y Biblia, sin IA externa)
 │   ├── biblia-bes.json    la Biblia en Español Sencillo (dominio público) que usa el asistente
@@ -81,7 +84,7 @@ En `css/style.css` los bloques más nuevos están al final y mandan sobre los an
 ## Base de datos (Supabase)
 
 La suscripción se canceló en diciembre de 2026 y la sección de testimonios se quitó. Lo único que todavía apunta a
-Supabase son los formularios de `contacto.html` e `ingles.html` (tabla `mensajes_contacto`, `SUPABASE_URL` en
+Supabase son el formulario de `contacto.html` (tabla `mensajes_contacto`, `SUPABASE_URL` en
 `js/script.js`): **hoy no envían** y muestran el aviso de error. Hay que conectarlos a otro servicio.
 
 ---|---|---|
@@ -122,6 +125,13 @@ Supabase son los formularios de `contacto.html` e `ingles.html` (tabla `mensajes
 | Agregar un póster de anuncio | Imagen en `fotos/usadas/anuncios/` (nombre sin espacios) y una tarjeta en la sección Anuncios con su `data-fin` |
 | Cambiar el horario del culto en vivo | `LIVE_SCHEDULE` en `js/script.js` |
 | Cambiar teléfonos, correos o redes | Contacto, Inglés, pie de página (21 páginas) y los datos para Google en `index.html` |
+| Cambiar la canción de fondo | `CANCION` y `NOMBRE` en `js/tema.js` (archivos en `audio/`) |
+| Cambiar las fotos de la portada | `index.html`, `#heroSlides`: copia una línea `hero-slide` |
+| Agregar algo a la agenda | `js/agenda-datos.js`; luego `node .github/scripts/agenda-ics.js` para el calendario suscribible |
+| Cambiar los avisos (pastillas azules) | Salen solos de `js/agenda-datos.js`; colores y figuras en `ESTILO` de `js/avisos.js` |
+| Agregar un episodio de podcast | `data/podcast.json` |
+| Agregar una novedad | `comunidad.html`, sección `#novedades`: copia una tarjeta |
+| Colores del modo día | `css/dia.css` (la lógica del botón está en `js/tema.js`) |
 | Agregar una célula al mapa | `ubicacion.html`: copia una `.cell-card` con su `data-lat` y `data-lng` |
 | Cambiar respuestas del asistente | `DATOS` y `TEMAS` en `js/asistente.js` |
 | Cambiar la cuenta de PayPhone | `js/payphone.js` (el token se pega desde el editor web de GitHub) |
@@ -151,3 +161,7 @@ todas las páginas. Así los visitantes no se quedan con la versión vieja guard
 - **Boletín:** el formulario "Suscríbete a nuestro boletín" todavía es de muestra y no guarda los correos.
 - **Fotos sin uso:** las de `_material/imagenes-sin-uso/` siguen subidas en GitHub. Se pueden borrar del repositorio si
   ya no se necesitan.
+
+## Menú del celular
+
+La barra de abajo y la hoja con todas las páginas salen de `BARRA` y `MENU` en `js/script.js`. El menú de computadora está en el encabezado de cada página.

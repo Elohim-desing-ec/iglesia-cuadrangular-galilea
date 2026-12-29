@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://tiles.maps.eox.at https://tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.google.com https://maps.google.com https://www.facebook.com https://open.spotify.com; worker-src 'self' blob:; child-src blob:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Prédicas | Iglesia Cuadrangular Galilea</title>
 <meta name="description" content="Mira y escucha las prédicas más recientes de Iglesia Cuadrangular Galilea.">
@@ -22,10 +22,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261109j">
+<link rel="stylesheet" href="css/fonts.css?v=20261229k">
 <link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261224l"></script>
-<link rel="stylesheet" href="css/style.css?v=20261224l">
+<script src="js/navidad.js?v=20261229k"></script>
+<script src="js/tema.js?v=20261229k"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229k">
+<link rel="stylesheet" href="css/novedades.css?v=20261229k">
+<link rel="stylesheet" href="css/dia.css?v=20261229k">
 </head>
 <body>
 
@@ -41,7 +44,7 @@
           <a href="index.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Inicio <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown">
             <li><a href="nosotros.html"><i class="fa-solid fa-church"></i><span><strong>Nosotros</strong><small>Nuestra historia, pastores y líderes</small></span></a></li>
-            <li><a href="ingles.html"><i class="fa-solid fa-language"></i><span><strong>English</strong><small>Información para visitantes en inglés</small></span></a></li>
+            <li><a href="historia-cuadrangular.html"><i class="fa-solid fa-landmark"></i><span><strong>Historia Cuadrangular</strong><small>De Los Ángeles a Ecuador, desde 1923</small></span></a></li>
             <li class="dropdown-all"><a href="index.html"><i class="fa-solid fa-house"></i><span>Ir al inicio</span></a></li>
           </ul>
         </li>
@@ -53,15 +56,15 @@
           </ul>
         </li>
         <li class="has-dropdown has-dropdown-wide">
-          <a href="ministerios.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Ministerios <i class="fa-solid fa-chevron-down"></i></a>
+          <a href="comunidad.html" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Comunidad <i class="fa-solid fa-chevron-down"></i></a>
           <ul class="dropdown dropdown-grid">
-            <li><a href="juventud.html"><i class="fa-solid fa-fire"></i><span><strong>Jóvenes</strong></span></a></li>
-            <li><a href="damas.html"><i class="fa-solid fa-person-dress"></i><span><strong>Damas</strong></span></a></li>
-            <li><a href="caballeros.html"><i class="fa-solid fa-person"></i><span><strong>Caballeros</strong></span></a></li>
-            <li><a href="escuela-biblica.html"><i class="fa-solid fa-book-bible"></i><span><strong>Escuela Bíblica</strong></span></a></li>
-            <li><a href="celulas.html"><i class="fa-solid fa-people-roof"></i><span><strong>Células Hogares</strong></span></a></li>
+            <li><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span><strong>Ministerios</strong></span></a></li>
             <li><a href="misiones.html"><i class="fa-solid fa-earth-americas"></i><span><strong>Misiones</strong></span></a></li>
-            <li class="dropdown-all"><a href="ministerios.html"><i class="fa-solid fa-hands-holding-circle"></i><span>Ver todos los ministerios</span></a></li>
+            <li><a href="comunidad.html#anuncios"><i class="fa-solid fa-bullhorn"></i><span><strong>Anuncios importantes</strong></span></a></li>
+            <li><a href="comunidad.html#novedades"><i class="fa-solid fa-bolt"></i><span><strong>Novedades</strong></span></a></li>
+            <li><a href="alabanzas.html"><i class="fa-solid fa-music"></i><span><strong>Alabanzas e himnos</strong></span></a></li>
+            <li><a href="podcast.html"><i class="fa-solid fa-podcast"></i><span><strong>Podcast</strong></span></a></li>
+            <li class="dropdown-all"><a href="comunidad.html"><i class="fa-solid fa-people-group"></i><span>Ver toda la comunidad</span></a></li>
           </ul>
         </li>
         <li><a href="ubicacion.html">Ubicación</a></li>
@@ -194,7 +197,7 @@
 <!-- ===== PREDICAS: el último culto en grande y los anteriores en tarjetas de vidrio. La lista sale de
      data/predicas.json, que una tarea de GitHub (.github/workflows/predicas.yml) actualiza sola con los videos
      nuevos del canal; js/script.js la dibuja (bloque "Prédicas"). ===== -->
-<section class="section-pad pr2-msgs" id="predicas">
+<section class="section-pad cine-sec" id="predicas">
   <div class="container">
     <div class="section-head center reveal">
       <div class="eyebrow">Prédicas recientes</div>
@@ -202,31 +205,61 @@
       <p class="section-desc">Cada culto en vivo queda aquí al terminar, para que lo veas de nuevo cuando quieras.</p>
     </div>
 
-    <div class="pr2-feature reveal" id="sermonFeature" hidden>
-      <div class="pr2-player" data-sermon="player">
-        <button type="button" class="pr2-poster" data-sermon="play" aria-label="Reproducir el mensaje">
-          <img data-sermon="thumb" alt="">
-          <span class="pr2-play"><i class="fa-solid fa-play"></i></span>
-        </button>
-      </div>
-      <div class="pr2-info">
-        <span class="pr2-pill" data-sermon="badge">Último culto</span>
-        <span class="pr2-date" data-sermon="date"></span>
-        <h3 data-sermon="title"></h3>
-        <p>Vuelve a ver la alabanza y la Palabra completas, cuando y donde quieras.</p>
-        <div class="pr2-actions">
-          <button type="button" class="btn pr2-btn" data-sermon="play"><i class="fa-solid fa-play"></i> Ver aquí</button>
-          <a class="pr2-link" data-sermon="yt" href="https://youtube.com/@iglesiacuadrangulargalilea2571/streams" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Ver en YouTube</a>
+    <!-- ventana de vidrio: js/script.js (bloque "Cine") la llena con data/predicas.json -->
+    <div class="cine-marco">
+      <nav class="cine-riel" aria-label="Accesos de prédicas">
+        <a href="#envivo" title="En vivo" aria-label="En vivo"><i class="fa-solid fa-tower-broadcast"></i></a>
+        <a href="#predicas" class="on" data-tab="todos" title="Mensajes" aria-label="Mensajes"><i class="fa-solid fa-clapperboard"></i></a>
+        <a href="#danza" data-tab="danza" title="Danza" aria-label="Danza"><i class="fa-solid fa-child-reaching"></i></a>
+        <a href="podcast.html" title="Podcast" aria-label="Podcast"><i class="fa-solid fa-podcast"></i></a>
+        <a href="contacto.html" title="Contacto" aria-label="Contacto"><i class="fa-regular fa-user"></i></a>
+      </nav>
+      <div class="cine" id="cine" hidden>
+        <div class="cine-barra">
+          <label class="cine-buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Buscar un mensaje" aria-label="Buscar un mensaje" autocomplete="off"></label>
+          <div class="cine-tabs" role="group" aria-label="Filtrar mensajes">
+            <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-f="culto" aria-pressed="false">Domingos</button>
+            <button type="button" data-f="cena" aria-pressed="false">Santa Cena</button>
+            <button type="button" data-f="especial" aria-pressed="false">Especiales</button>
+            <button type="button" data-f="danza" aria-pressed="false">Danza</button>
+          </div>
+          <a class="cine-canal" href="https://youtube.com/@iglesiacuadrangulargalilea2571?sub_confirmation=1" target="_blank" rel="noopener"><span><img src="img/favicon-192.png" alt="" width="34" height="34"></span><span><strong>Galilea</strong><small>Suscribirme al canal</small></span></a>
+        </div>
+        <div class="cine-lado">
+          <div class="cine-caja">
+            <h3>Más recientes</h3>
+            <div class="cine-rec" data-c="recientes"></div>
+          </div>
+          <div class="cine-caja">
+            <h3 data-c="titulo-lista">Mensajes anteriores</h3>
+            <div class="cine-lista" data-c="lista"></div>
+          </div>
+        </div>
+        <div class="cine-centro">
+          <article class="cine-hero" data-c="hero">
+            <img data-c="foto" alt="">
+            <div class="cine-video" data-c="video" hidden></div>
+            <div class="cine-txt">
+              <span class="cine-pill" data-c="aviso"></span>
+              <div class="cine-tags"><span data-c="tipo"></span><span data-c="fecha"></span></div>
+              <h3 data-c="titulo"></h3>
+              <p data-c="frase">Vuelve a ver la alabanza y la Palabra completas, cuando y donde quieras.</p>
+              <div class="cine-btns">
+                <button type="button" class="cine-ver" data-c="ver"><i class="fa-solid fa-play"></i> Ver aquí</button>
+                <a class="cine-yt" data-c="yt" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                <a class="cine-red" data-c="wa" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              </div>
+            </div>
+            <div class="cine-flechas"><button type="button" data-c="ant" aria-label="Mensaje más nuevo"><i class="fa-solid fa-chevron-left"></i></button><button type="button" data-c="sig" aria-label="Mensaje anterior"><i class="fa-solid fa-chevron-right"></i></button></div>
+          </article>
+          <div class="cine-cab"><h3 data-c="titulo-fila" aria-live="polite">También te puede gustar</h3><button type="button" data-c="todos" aria-expanded="false">Ver todos</button></div>
+          <div class="cine-fila" data-c="fila"></div>
         </div>
       </div>
     </div>
 
-    <div class="pr2-grid" id="sermonGrid"></div>
-
-    <div class="sermon-links reveal">
-      <button type="button" class="btn pr2-more" id="sermonMore" hidden><i class="fa-solid fa-plus"></i> Ver más mensajes</button>
-      <a href="https://youtube.com/@iglesiacuadrangulargalilea2571/streams" target="_blank" rel="noopener" class="btn pr2-ghost"><i class="fa-brands fa-youtube"></i> Ver todos los cultos</a>
-    </div>
+    <p class="cine-canal-link"><a href="https://youtube.com/@iglesiacuadrangulargalilea2571/streams" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Ver todos los cultos en YouTube</a></p>
   </div>
 </section>
 
@@ -362,7 +395,8 @@
         <ul class="footer-links">
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="horarios.html">Horarios</a></li>
-          <li><a href="ministerios.html">Ministerios</a></li>
+          <li><a href="historia-cuadrangular.html">Historia Cuadrangular</a></li>
+          <li><a href="comunidad.html">Comunidad</a></li>
           <li><a href="ubicacion.html">Ubicación</a></li>
           <li><a href="eventos.html">Eventos</a></li>
           <li><a href="predicas.html">Prédicas</a></li>
@@ -395,8 +429,8 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261224l"></script>
-<script src="js/asistente.js?v=20261224l"></script>
+<script src="js/script.js?v=20261229k"></script>
+<script src="js/asistente.js?v=20261229k"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

@@ -1,7 +1,6 @@
-// Navidad: copos de nieve blancos que caen suave sobre todas las páginas, y en la intro de inicio la estrella,
-// "Feliz Navidad" y Lucas 2:11 (css/style.css, bloque NAVIDAD). Solo del 28 de noviembre al 6 de enero: fuera de
+// Navidad: copos de nieve blancos que caen suave sobre todas las páginas. Solo del 28 de noviembre al 6 de enero: fuera de
 // esas fechas no hace nada, así que no hay que quitarlo a mano. Va en el <head> para poner html.navidad antes de pintar.
-// Quien pidió menos movimiento ve la intro navideña pero sin nieve.
+// Quien pidió menos movimiento no ve nieve.
 (() => {
   const d = new Date(), m = d.getMonth(), day = d.getDate();
   if (!(m === 11 || (m === 10 && day >= 28) || (m === 0 && day <= 6))) return;
@@ -71,8 +70,7 @@
     };
     const count = () => {
       const base = Math.round((W * H) / 26000);
-      // en la intro cae más nieve; dentro de la página, poca para que no estorbe al leer
-      return root.classList.contains('intro-on') ? Math.min(base * 2, 130) : Math.min(base, 60);
+      return Math.min(base, 60); // poca, para que no estorbe al leer
     };
     const resize = () => {
       W = window.innerWidth; H = window.innerHeight;

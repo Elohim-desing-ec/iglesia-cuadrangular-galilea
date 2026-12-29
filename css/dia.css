@@ -1,0 +1,76 @@
+/* MODO DÍA (html.dia, lo pone js/tema.js). La noche es el diseño base de style.css; aquí solo lo que cambia de día.
+   - Las portadas con foto, las franjas azules (.cta-strip, .newsletter) y el pie se quedan oscuros: el texto blanco va sobre foto o azul.
+   - --d-* son los colores del día. Las "islas" (abajo) son cuadros con foto o fondo oscuro que conservan sus letras blancas. */
+html.dia{--d-ink:#07193d;--d-soft:#43557a;--d-link:#0356C5;--d-line:rgba(3,60,150,.16);--d-alt:#eef4ff;--d-sh:0 18px 44px rgba(3,40,110,.1);}
+html.dia,html.dia body{background:#fff;}
+html.dia body{color:var(--d-soft);}
+
+/* secciones */
+html.dia body section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec,.legal-sec,.nv-sec){
+  background:radial-gradient(ellipse 55% 50% at 88% 8%,rgba(120,175,255,.22),transparent 70%),#fff !important;color:var(--d-soft);}
+html.dia body section:is(.ads,.pr2-msgs,.services,.events,.testimonials,.community,.mis-numbers,.ct-faq,.ub-photos,.wa-help):not(.next-event-top){
+  background:radial-gradient(ellipse 50% 50% at 8% 92%,rgba(120,175,255,.25),transparent 70%),var(--d-alt) !important;}
+html.dia .ads::before,html.dia .ads::after,html.dia .give-orb,html.dia .pr2-msgs::before,html.dia .pr2-danza::before,html.dia #envivo::before,html.dia .ub-noir::before,html.dia .ct2-main::before,html.dia .ct-faq::before,html.dia .community::before{opacity:.12 !important;}
+
+/* textos */
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) :is(h2,h3,h4,h5,strong,summary,dt,blockquote,label):not(.agd *,.nv-sec *,.sv-item *,.hl-card *,.series *,.wa-card *,.av *){color:var(--d-ink);}
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) :is(p,li,small,dd,td,cite,figcaption):not(.agd *,.nv-sec *,.sv-item *,.hl-card *,.series *,.wa-card *,.av *){color:var(--d-soft);}
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) .section-title span{color:var(--d-link);--tw-a:#0356C5;--tw-b:#07193d;}
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) .eyebrow{color:var(--d-link);}
+
+/* tarjetas */
+html.dia :is(.service-card,.event-card,.reel-card,.min-card,.mp-info-item,.legal-sum-card,.quicklink-card,.leaders-text .leader-card,.pr2-card,.ub-noir .cell-card,.ct-faq .faq-item,.ad-card,.testi-card,.next-event,.about-badge,.contact-card,.ct2-form,.pr2-feature,.live-countdown,.gv-card,.min-cta){
+  background:#fff !important;border-color:var(--d-line) !important;box-shadow:var(--d-sh) !important;}
+html.dia :is(.service-card,.event-card,.min-card,.quicklink-card,.pr2-card,.ad-card,.cell-card):hover{border-color:var(--d-link) !important;}
+html.dia :is(.pr2-card.is-current,.ub-noir .cell-card.active,.ct-faq .faq-item.open){border-color:var(--d-link) !important;box-shadow:0 0 0 1px var(--d-link),var(--d-sh) !important;}
+html.dia .pr2-info{background:none;}
+
+/* botones sobre fondo claro */
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) :is(.btn-dark,.pr2-ghost,.btn-outline,.ad-btn,.reel-btn,.pr2-link){background:rgba(3,86,197,.06);color:var(--d-ink);border-color:var(--d-line);box-shadow:none;}
+html.dia section:not(.hero,.hc-hero,.page-banner,.px-hero,.ms-hero,.yv-hero,.cta-strip,.newsletter,.yv-wall,.give-ways,.cine-sec) :is(.btn-dark,.pr2-ghost,.btn-outline,.ad-btn,.reel-btn):hover{background:#dfeaff;color:var(--d-ink);}
+
+/* enlaces, etiquetas y datos pequeños */
+html.dia :is(.quicklink-card a,.min-link,.event-body > a,.ad-reel-all,.live-toggle button,.service-card .time,.service-card-link,.gv-ref,.mis-count,.mis-count b,.pr-verse b,.next-badge,.leaders-text .leader-card span,.leader-card > span,.legal-doc a,.legal-inline-btn,.legal-updated,.legal-summary-title,.legal-toc-title,.legal-toc a span,.legal-lead a,.ad-tag,.ad-date,.event-card cite a,.min-when,.pr2-again em,.pr2-again span,.ct2-side .ct2-eyebrow,.ct2-main a:not(.btn),.cells-legend span,.globe-btn span){color:var(--d-link) !important;}
+html.dia :is(.event-meta span,.pr2-date,.pr2-when,.about-badge span,.countdown span,.ct2-label,.legal-sec li span,.ad-info p){color:var(--d-soft) !important;}
+html.dia :is(.pr2-title,.next-event-info h3,.countdown strong,.live-countdown strong,.min-chips a,.ct2-social a,.cell-num b,.cell-go,.gal-more,.gal-more span,.gv-values span,.ub-btns .ms-ghost,.live-countdown .event-meta span,.cell-card strong){color:var(--d-ink) !important;}
+html.dia :is(.min-chips a,.cell-go,.gal-more,.ct2-social a,.countdown div,.gv-values span,.next-badge,.cell-num,.ad-date,.ub-btns .ms-ghost){background:#e6efff !important;border-color:var(--d-line) !important;box-shadow:none !important;}
+html.dia .pr2-kind{background:#e6efff;color:var(--d-ink);border-color:var(--d-line);}
+html.dia .section-title span,html.dia .section-title span .tw-i{--tw-a:#0356C5 !important;--tw-b:#0b3f97 !important;}
+html.dia .ads .section-title span{color:var(--d-link) !important;background:none !important;-webkit-text-fill-color:currentColor;}
+
+/* islas: cuadros con fondo oscuro que conservan letras blancas */
+html.dia :is(.ext-ph,.co-face,.hl-card,.rl-card,.cm-tile,.event-status,.gv-photo) :is(p,small,h3,strong,span,li){color:#fff !important;}
+html.dia .ext-ph p{color:#dbe7ff !important;}
+html.dia .event-status{background:#07193d !important;color:#fff !important;}
+
+/* ajustes sueltos */
+html.dia .yv-lines,html.dia .yv-lines em{color:var(--d-ink) !important;}
+html.dia .sv-days{background:#fff;border-color:var(--d-line);}
+html.dia .sv-days button{color:var(--d-soft);}
+html.dia .sv-days button[aria-pressed="true"]{background:#0356C5;color:#fff;}
+html.dia .sv-days button:not([aria-pressed="true"]):hover{background:#e6efff;color:var(--d-ink);}
+html.dia .testi-dots button:not(.active){background:rgba(3,60,150,.3);}
+html.dia .px-explore h2 span,html.dia .services .section-title span{color:var(--d-link) !important;}
+html.dia .testi-person span{color:var(--d-soft);}
+html.dia .mis-numbers,html.dia .mis-orbit{border-color:var(--d-line);}
+html.dia :is(.mis-steps h3,.mis-steps button){color:var(--d-ink);}
+html.dia :is(.legal-sec a,.legal-sec button,.ct-faq a){color:var(--d-link) !important;}
+html.dia .pr2-dark .sermon-links .btn:not(.pr2-more){background:rgba(3,86,197,.06);color:var(--d-ink);border-color:var(--d-line);}
+html.dia .wa-card .eyebrow,html.dia section.wa-help .wa-card .section-title span,html.dia .series cite a{color:#9cc0ff !important;--tw-a:#9cc0ff !important;--tw-b:#fff !important;}
+html.dia .globe-btn span{color:#fff !important;}
+html.dia .px-card :is(p,h3,strong,span,small){color:#fff !important;}
+html.dia .ct2-form :is(input,select,textarea):not([type=checkbox]){background-color:#f3f7ff !important;color:var(--d-ink) !important;border-color:var(--d-line) !important;}
+html.dia .ct2-form :is(input,textarea)::placeholder{color:#5b6b8c !important;}
+html.dia .legal-toc a{color:var(--d-ink);background:none;}
+html.dia .legal-toc a.active,html.dia .legal-toc a:hover{background:#e6efff;color:var(--d-ink);}
+html.dia .legal-toc{background:#fff;border-color:var(--d-line);}
+html.dia .legal-rights li{background:#eef4ff !important;border-color:var(--d-line) !important;}
+html.dia :is(.legal-rights li > i,.legal-sec-ico){color:var(--d-link);background:#dfeaff;}
+html.dia .pr2-more{background:linear-gradient(135deg,#0356C5,#02449c) !important;color:#fff !important;}
+@media(min-width:961px){html.dia .nav-links .dropdown{background:#06163a;border-color:rgba(255,255,255,.16);}}
+html.dia :is(.ag-launcher,.to-top.show,.mus-btn){opacity:1;}
+/* encabezado al bajar, chat y subir: sólidos, para que se lean sobre páginas claras */
+html.dia header.scrolled{background:rgba(4,16,46,.95);}
+@media(max-width:960px){html.dia header > .container::before{background:rgba(4,16,46,.94);}}
+html.dia :is(.ag-launcher,.to-top){background:#0356C5;border-color:#0356C5;}
+html.dia .ad-feature .ad-body::before{color:#a11616;background-color:#ffe9e9;border-color:#f3b4b4;}
