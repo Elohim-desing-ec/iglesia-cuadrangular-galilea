@@ -165,3 +165,8 @@ todas las páginas. Así los visitantes no se quedan con la versión vieja guard
 ## Menú del celular
 
 La barra de abajo y la hoja con todas las páginas salen de `BARRA` y `MENU` en `js/script.js`. El menú de computadora está en el encabezado de cada página.
+
+## Fotos ligeras e iconos
+
+- `fotos/usadas/ligeras/` guarda versiones livianas (`.webp`) de las fotos. El celular baja la chica y la computadora la grande (`srcset` en cada `<img>`). Si cambias una foto, cambia también su `srcset` o bórralo.
+- Los iconos salen de `css/iconos.css` y `fonts/iconos/`, que solo traen los que usa la web. Si agregas un icono nuevo, ejecuta `python3 .github/scripts/iconos.py`.

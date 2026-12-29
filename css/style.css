@@ -1460,7 +1460,7 @@
   .give-ways,.pp-result-page{position:relative;overflow:hidden;background:var(--navy-950);color:var(--white);isolation:isolate;}
   .give-ways-bg{
     position:absolute;inset:0;z-index:-2;
-    background:linear-gradient(180deg,rgba(5,11,26,0.78),rgba(5,11,26,0.9) 60%,var(--navy-950)),url('../img/banner-nosotros.jpg') center/cover no-repeat;
+    background:linear-gradient(180deg,rgba(5,11,26,0.78),rgba(5,11,26,0.9) 60%,var(--navy-950)),url('../fotos/usadas/ligeras/banner-nosotros-fondo.webp') center/cover no-repeat;
   }
   .give-orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:give-drift 18s ease-in-out infinite alternate;}
   .give-orb-1{width:460px;height:460px;top:-120px;left:-120px;background:#2f5fe0;}
@@ -2764,9 +2764,12 @@
      La foto va en .pb-media con edición de color (contraste/saturación + tono azul de marca), zoom lento,
      grano de película y viñeta; encima el título editorial con frase, chips de datos y texto vertical. */
   .page-banner.pb-cine{min-height:86vh;min-height:86svh;align-items:flex-end;padding:170px 0 90px;background:#050b1a;isolation:isolate;}
-  /* la foto va en el style del HTML: una url() relativa dentro de una variable CSS se resolvería contra css/ */
-  .pb-media{position:absolute;inset:-4%;z-index:-3;background-size:cover;background-repeat:no-repeat;
+  /* --foto (computadora) y --foto-cel (celular) van en el style del HTML, con ruta desde la raíz (/fotos/...) */
+  .pb-media{background-image:var(--foto);position:absolute;inset:-4%;z-index:-3;background-size:cover;background-repeat:no-repeat;
     filter:saturate(1.18) contrast(1.1) brightness(.82);transform-origin:60% 40%;animation:pb-kenburns 26s ease-in-out infinite alternate;}
+  @media(max-width:768px){.pb-media{background-image:var(--foto-cel,var(--foto));}}
+  /* las miniaturas de la pared se descargan al acercarse (clase .cerca, la pone script.js) */
+  .yv-wall:not(.cerca) .yv-track span{background-image:none!important;}
   @keyframes pb-kenburns{from{transform:scale(1.02) translate(0,0);}to{transform:scale(1.14) translate(-1.5%,-1.5%);}}
   /* gradación de color: tono de marca + oscurecido editorial a la izquierda y abajo */
   .pb-cine::before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;

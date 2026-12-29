@@ -22,13 +22,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261229k">
-<link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261229k"></script>
-<script src="js/tema.js?v=20261229k"></script>
-<link rel="stylesheet" href="css/style.css?v=20261229k">
-<link rel="stylesheet" href="css/novedades.css?v=20261229k">
-<link rel="stylesheet" href="css/dia.css?v=20261229k">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/portada-v2-grupos-v1100.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/portada-v2-grupos-1800.webp" media="(min-width:769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/fonts.css?v=20261229l">
+<link rel="stylesheet" href="css/iconos.css?v=20261229l">
+<script src="js/navidad.js?v=20261229l"></script>
+<script src="js/tema.js?v=20261229l"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229l">
+<link rel="stylesheet" href="css/novedades.css?v=20261229l">
+<link rel="stylesheet" href="css/dia.css?v=20261229l">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
   <div class="container">
     <nav>
       <a href="index.html" class="logo">
-        <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+        <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
       </a>
       <ul class="nav-links" id="navLinks">
         <li class="has-dropdown">
@@ -83,7 +85,7 @@
 
 <!-- ===== PAGE BANNER ===== -->
 <section class="page-banner page-banner-photo pb-cine">
-  <div class="pb-media" style="background-image:url('fotos/usadas/portada/v2-grupos.jpg');background-position:center 40%;" aria-hidden="true"></div>
+  <div class="pb-media" style="--foto:url('/fotos/usadas/ligeras/portada-v2-grupos-1800.webp');--foto-cel:url('/fotos/usadas/ligeras/portada-v2-grupos-v1100.webp');background-position:center 40%;" aria-hidden="true"></div>
   <span class="pb-grain" aria-hidden="true"></span>
   <span class="pb-side" aria-hidden="true">Iglesia Galilea · Milagro</span>
   <div class="container">
@@ -221,7 +223,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo">
-          <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+          <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
         </a>
         <p>Un lugar para encontrarte con Dios, crecer en comunidad y descubrir tu propósito.</p>
         <div class="contact-social">
@@ -273,8 +275,8 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261229k"></script>
-<script src="js/asistente.js?v=20261229k"></script>
+<script src="js/script.js?v=20261229l"></script>
+<script src="js/asistente.js?v=20261229l"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

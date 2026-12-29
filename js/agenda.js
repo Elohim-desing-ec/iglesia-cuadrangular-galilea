@@ -54,7 +54,7 @@
       cv.toBlob(b => b ? ok(new File([b], 'iglesia-galilea.jpg', {type: 'image/jpeg'})) : no(), 'image/jpeg', .9);
     };
     for (const i of [logo, foto]) i.onload = i.onerror = pinta;
-    logo.src = 'img/logo-galilea.png'; foto.src = e.img || 'fotos/usadas/portada/v2-inicio-6.jpg';
+    logo.src = 'img/logo-galilea.webp'; foto.src = e.img || 'fotos/usadas/ligeras/portada-v2-inicio-6-1200.webp';
   });
   const texto = e => `*${e.titulo}*\n📅 ${fechaLarga(e)}\n🕒 ${hora(e.hora)}\n📍 ${e.lugar}\n\n¡Te esperamos en Iglesia Galilea!\n${SITIO}${e.url}`;
   const baja = (blob, nombre) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };

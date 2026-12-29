@@ -294,8 +294,27 @@ const SATELLITE_SOURCE = {
   tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/g/{z}/{y}/{x}.jpg'],
   attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2021)'
 };
+// El motor del mapa pesa bastante: se descarga solo cuando la persona está por llegar al mapa.
+// Si no responde en 12 segundos se sigue sin él (sale el mapa sencillo), así nada se queda cargando.
+const traeArchivo = (url, integrity) => new Promise((ok, mal) => {
+  const css = url.endsWith('.css');
+  const n = document.createElement(css ? 'link' : 'script');
+  if (css) n.rel = 'stylesheet';
+  n.integrity = integrity; n.crossOrigin = 'anonymous'; n.referrerPolicy = 'no-referrer';
+  n.onload = ok; n.onerror = mal; setTimeout(mal, 12000);
+  n[css ? 'href' : 'src'] = url;
+  document.head.append(n);
+});
+let motorMapa;
+const traeMapa = () => motorMapa || (motorMapa = (supportsWebGL() ? Promise.all([
+  traeArchivo('https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.css', 'sha384-gNYNsUmuZqDYiT3gbirWTV5K7rt71RoveS/yXAaU09d4ZUmeDVTD3XoqB6uJAIFR'),
+  traeArchivo('https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.js', 'sha384-1qC0PnXk2fgMDybOtZF1ui4LM5Sxm7o0TbEkwfxTTVdlZvuNENNGCKUub7d644HP')
+]) : Promise.reject()).catch(() => Promise.all([
+  traeArchivo('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb'),
+  traeArchivo('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO')
+])).catch(() => {}));
 const cellsMapEl = document.getElementById('cellsMap');
-if (cellsMapEl && (window.maplibregl || window.L)) {
+if (cellsMapEl) {
   const CHURCH = [-2.1495905, -79.5821205];
   const CHURCH_POPUP = '<strong>Templo Galilea</strong><br>Sede principal<br><a href="https://maps.app.goo.gl/BS41eaCGVGgSNyBaA" target="_blank" rel="noopener">Ver en Google Maps →</a>';
   const isPhone = () => window.matchMedia('(max-width:900px)').matches;
@@ -441,15 +460,19 @@ if (cellsMapEl && (window.maplibregl || window.L)) {
       orden.forEach(({c, d}) => { c.card.querySelector('.hg-km').textContent = `A ${lejos(d)} de ti`; lista.appendChild(c.card); });
       lista.scrollTop = 0;
       avisa(`La más cercana es la célula ${orden[0].c.num}, con ${orden[0].c.card.querySelector('.hg-lider').textContent}.`);
-      orden[0].c.card.click();
+      traeMapa().then(() => orden[0].c.card.click());
     }, () => avisa('No pudimos ver tu ubicación. Puedes elegir una célula de la lista.'), {timeout: 10000, maximumAge: 600000});
   });
   // the 3D version waits until the map is near the screen so the trip from space is seen
   const cellsObserver = new IntersectionObserver((list) => {
     if (!list[0].isIntersecting) return;
     cellsObserver.disconnect();
-    start();
+    traeMapa().then(() => {
+      if (window.maplibregl || window.L) return start();
+      cellsMapEl.innerHTML = '<p style="padding:28px;text-align:center">El mapa no cargó. Toca “Cómo llegar” en tu célula para abrirla en Google Maps.</p>';
+    });
   }, {rootMargin: '100px'});
+  new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); traeMapa(); } }, {rootMargin: '900px'}).observe(cellsMapEl);
   cellsObserver.observe(cellsMapEl);
 }
 
@@ -764,6 +787,7 @@ const videoGallery = (feature, grid, more, videos, first = 6) => {
   const show = (v, play) => {
     player.innerHTML = poster;
     const img = player.querySelector('img');
+    img.loading = 'lazy';
     img.src = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
     img.onerror = () => { img.onerror = null; img.src = ytThumb(v.id); };
     img.alt = v.title;
@@ -1371,7 +1395,7 @@ if (globeEl) {
   const globeObserver = new IntersectionObserver((entries) => {
     if (!entries[0].isIntersecting) return;
     globeObserver.disconnect();
-    build();
+    traeMapa().then(build);
   }, {rootMargin: '200px'});
   globeObserver.observe(globeEl);
 }
@@ -1794,5 +1818,27 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   });
 }
 
+// Pared de fotos de los ministerios: las miniaturas se descargan cuando ya falta poco para verlas
+document.querySelectorAll('.yv-wall').forEach(pared => {
+  if (!('IntersectionObserver' in window)) return pared.classList.add('cerca');
+  new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); pared.classList.add('cerca'); } }, {rootMargin: '700px 0px'}).observe(pared);
+});
+
+// Páginas al instante: al acercar el dedo o el mouse a un enlace de la web, esa página se va adelantando.
+// No se hace si la persona activó el ahorro de datos o tiene muy mala señal.
+const red = navigator.connection;
+if (!red?.saveData && !/2g/.test(red?.effectiveType || '')) {
+  const listas = new Set([location.pathname]);
+  const adelanta = e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.origin !== location.origin || a.target === '_blank' || !/(\/|\.html)$/.test(a.pathname) || listas.has(a.pathname)) return;
+    listas.add(a.pathname);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = a.pathname;
+    document.head.append(l);
+  };
+  document.addEventListener('pointerover', adelanta, {passive: true});
+  document.addEventListener('touchstart', adelanta, {passive: true});
+}
 
 })();

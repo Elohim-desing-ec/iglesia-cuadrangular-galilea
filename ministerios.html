@@ -22,13 +22,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261229k">
-<link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261229k"></script>
-<script src="js/tema.js?v=20261229k"></script>
-<link rel="stylesheet" href="css/style.css?v=20261229k">
-<link rel="stylesheet" href="css/novedades.css?v=20261229k">
-<link rel="stylesheet" href="css/dia.css?v=20261229k">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/portada-v2-ministerios-v1100.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/portada-v2-ministerios-1800.webp" media="(min-width:769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/fonts.css?v=20261229l">
+<link rel="stylesheet" href="css/iconos.css?v=20261229l">
+<script src="js/navidad.js?v=20261229l"></script>
+<script src="js/tema.js?v=20261229l"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229l">
+<link rel="stylesheet" href="css/novedades.css?v=20261229l">
+<link rel="stylesheet" href="css/dia.css?v=20261229l">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
   <div class="container">
     <nav>
       <a href="index.html" class="logo">
-        <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+        <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
       </a>
       <ul class="nav-links" id="navLinks">
         <li class="has-dropdown">
@@ -83,7 +85,7 @@
 
 <!-- ===== PAGE BANNER ===== -->
 <section class="page-banner page-banner-photo pb-cine">
-  <div class="pb-media" style="background-image:url('fotos/usadas/portada/v2-ministerios.jpg');background-position:center 35%;" aria-hidden="true"></div>
+  <div class="pb-media" style="--foto:url('/fotos/usadas/ligeras/portada-v2-ministerios-1800.webp');--foto-cel:url('/fotos/usadas/ligeras/portada-v2-ministerios-v1100.webp');background-position:center 35%;" aria-hidden="true"></div>
   <span class="pb-grain" aria-hidden="true"></span>
   <span class="pb-side" aria-hidden="true">Iglesia Galilea · Milagro</span>
   <div class="container">
@@ -123,7 +125,7 @@
     </nav>
     <div class="min-grid">
       <article class="min-card reveal" id="jovenes">
-        <div class="min-media"><img src="fotos/usadas/juventud/adoracion.jpg" alt="Jóvenes adorando en el culto de juventud" loading="lazy"><span class="min-ico"><i class="fa-solid fa-fire"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/juventud/adoracion.jpg" srcset="fotos/usadas/ligeras/juventud-adoracion-480.webp 480w, fotos/usadas/ligeras/juventud-adoracion-700.webp 700w" sizes="(max-width:768px) 96vw, 25vw" alt="Jóvenes adorando en el culto de juventud" loading="lazy"><span class="min-ico"><i class="fa-solid fa-fire"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Sábado · 7:30 PM</span>
           <h3>Jóvenes</h3>
@@ -132,7 +134,7 @@
         </div>
       </article>
       <article class="min-card reveal" id="damas">
-        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-33.jpg" alt="Culto de damas con el templo lleno" loading="lazy"><span class="min-ico"><i class="fa-solid fa-person-dress"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-33.jpg" srcset="fotos/usadas/ligeras/carrusel-comunidad-33-480.webp 480w, fotos/usadas/ligeras/carrusel-comunidad-33-600.webp 600w" sizes="(max-width:768px) 96vw, 25vw" alt="Culto de damas con el templo lleno" loading="lazy"><span class="min-ico"><i class="fa-solid fa-person-dress"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Martes · 7:30 PM</span>
           <h3>Damas</h3>
@@ -142,7 +144,7 @@
         </div>
       </article>
       <article class="min-card reveal" id="caballeros">
-        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-04.jpg" alt="Hermanos de la congregación al frente del altar" loading="lazy"><span class="min-ico"><i class="fa-solid fa-person"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-04.jpg" srcset="fotos/usadas/ligeras/carrusel-comunidad-04-480.webp 480w, fotos/usadas/ligeras/carrusel-comunidad-04-800.webp 800w, fotos/usadas/ligeras/carrusel-comunidad-04-900.webp 900w" sizes="(max-width:768px) 96vw, 25vw" alt="Hermanos de la congregación al frente del altar" loading="lazy"><span class="min-ico"><i class="fa-solid fa-person"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Martes · 7:30 PM</span>
           <h3>Caballeros</h3>
@@ -152,7 +154,7 @@
         </div>
       </article>
       <article class="min-card reveal" id="escuela">
-        <div class="min-media"><img src="fotos/usadas/anuncios/escuela-biblica.jpg" alt="Afiche de la Escuela Bíblica Soldados de Jesús" loading="lazy"><span class="min-ico"><i class="fa-solid fa-book-bible"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/anuncios/escuela-biblica.jpg" srcset="fotos/usadas/ligeras/anuncios-escuela-biblica-480.webp 480w, fotos/usadas/ligeras/anuncios-escuela-biblica-800.webp 800w, fotos/usadas/ligeras/anuncios-escuela-biblica-1280.webp 1280w" sizes="(max-width:768px) 107vw, 27vw" alt="Afiche de la Escuela Bíblica Soldados de Jesús" loading="lazy"><span class="min-ico"><i class="fa-solid fa-book-bible"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Pregunta por el horario</span>
           <h3>Escuela Bíblica</h3>
@@ -162,7 +164,7 @@
         </div>
       </article>
       <article class="min-card reveal" id="celulas">
-        <div class="min-media"><img src="fotos/usadas/anuncios/celulas-hogares.jpg" alt="Afiche de Células Hogares" loading="lazy"><span class="min-ico"><i class="fa-solid fa-people-roof"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/anuncios/celulas-hogares.jpg" srcset="fotos/usadas/ligeras/anuncios-celulas-hogares-480.webp 480w, fotos/usadas/ligeras/anuncios-celulas-hogares-800.webp 800w, fotos/usadas/ligeras/anuncios-celulas-hogares-1280.webp 1280w" sizes="(max-width:768px) 107vw, 27vw" alt="Afiche de Células Hogares" loading="lazy"><span class="min-ico"><i class="fa-solid fa-people-roof"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Viernes · 7:30 PM</span>
           <h3>Células Hogares</h3>
@@ -171,7 +173,7 @@
         </div>
       </article>
       <article class="min-card reveal" id="misiones">
-        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-05.jpg" alt="Evangelismo en las calles de Milagro" loading="lazy"><span class="min-ico"><i class="fa-solid fa-earth-americas"></i></span></div>
+        <div class="min-media"><img src="fotos/usadas/carrusel/comunidad-05.jpg" srcset="fotos/usadas/ligeras/carrusel-comunidad-05-480.webp 480w, fotos/usadas/ligeras/carrusel-comunidad-05-600.webp 600w" sizes="(max-width:768px) 96vw, 25vw" alt="Evangelismo en las calles de Milagro" loading="lazy"><span class="min-ico"><i class="fa-solid fa-earth-americas"></i></span></div>
         <div class="min-body">
           <span class="min-when"><i class="fa-regular fa-clock"></i> Salidas y viajes misioneros</span>
           <h3>Misiones y Evangelismo</h3>
@@ -201,7 +203,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo">
-          <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+          <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
         </a>
         <p>Un lugar para encontrarte con Dios, crecer en comunidad y descubrir tu propósito.</p>
         <div class="contact-social">
@@ -253,8 +255,8 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/script.js?v=20261229k"></script>
-<script src="js/asistente.js?v=20261229k"></script>
+<script src="js/script.js?v=20261229l"></script>
+<script src="js/asistente.js?v=20261229l"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>

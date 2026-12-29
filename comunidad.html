@@ -22,13 +22,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="css/fonts.css?v=20261229k">
-<link rel="stylesheet" href="fonts/fontawesome/css/all.min.css">
-<script src="js/navidad.js?v=20261229k"></script>
-<script src="js/tema.js?v=20261229k"></script>
-<link rel="stylesheet" href="css/style.css?v=20261229k">
-<link rel="stylesheet" href="css/novedades.css?v=20261229k">
-<link rel="stylesheet" href="css/dia.css?v=20261229k">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/facebook-fb-006-v1100.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="fotos/usadas/ligeras/facebook-fb-006-1123.webp" media="(min-width:769px)" fetchpriority="high">
+<link rel="stylesheet" href="css/fonts.css?v=20261229l">
+<link rel="stylesheet" href="css/iconos.css?v=20261229l">
+<script src="js/navidad.js?v=20261229l"></script>
+<script src="js/tema.js?v=20261229l"></script>
+<link rel="stylesheet" href="css/style.css?v=20261229l">
+<link rel="stylesheet" href="css/novedades.css?v=20261229l">
+<link rel="stylesheet" href="css/dia.css?v=20261229l">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
   <div class="container">
     <nav>
       <a href="index.html" class="logo">
-        <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+        <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
       </a>
       <ul class="nav-links" id="navLinks">
         <li class="has-dropdown">
@@ -82,7 +84,7 @@
 </header>
 
 <section class="page-banner page-banner-photo pb-cine">
-  <div class="pb-media" style="background-image:url('fotos/usadas/facebook/fb-006.jpg');background-position:center 62%;" aria-hidden="true"></div>
+  <div class="pb-media" style="--foto:url('/fotos/usadas/ligeras/facebook-fb-006-1123.webp');--foto-cel:url('/fotos/usadas/ligeras/facebook-fb-006-v1100.webp');background-position:center 62%;" aria-hidden="true"></div>
   <span class="pb-grain" aria-hidden="true"></span>
   <span class="pb-side" aria-hidden="true">Iglesia Galilea · Milagro</span>
   <div class="container">
@@ -108,12 +110,12 @@
       
     </div>
     <div class="cm-hub">
-      <a class="cm-tile reveal" href="ministerios.html"><img src="fotos/usadas/portada/v2-ministerios.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-hands-holding-circle"></i></span><span class="cm-txt"><strong>Ministerios</strong><small>Jóvenes, damas, caballeros, escuela bíblica y células, todos en un solo lugar.</small></span></a>
-      <a class="cm-tile reveal" href="misiones.html"><img src="fotos/usadas/portada/evangelismo-1.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-earth-americas"></i></span><span class="cm-txt"><strong>Misiones</strong><small>Evangelismo en las calles de Milagro y viajes misioneros.</small></span></a>
-      <a class="cm-tile reveal" href="#anuncios"><img src="fotos/usadas/facebook/fb-064.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-bullhorn"></i></span><span class="cm-txt"><strong>Anuncios importantes</strong><small>Lo que no te puedes perder en las próximas semanas.</small></span></a>
-      <a class="cm-tile reveal" href="#novedades"><img src="fotos/usadas/facebook/fb-157.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-bolt"></i></span><span class="cm-txt"><strong>Novedades</strong><small>Lo más reciente de nuestra iglesia.</small></span></a>
-      <a class="cm-tile reveal" href="alabanzas.html"><img src="fotos/usadas/portada/v2-alabanza.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-music"></i></span><span class="cm-txt"><strong>Alabanzas e himnos</strong><small>Listas para adorar, letras de himnos y danza.</small></span></a>
-      <a class="cm-tile reveal" href="podcast.html"><img src="fotos/usadas/eventos/podcast.jpg" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-podcast"></i></span><span class="cm-txt"><strong>Podcast</strong><small>Conversaciones de fe para escuchar donde estés.</small></span></a>
+      <a class="cm-tile reveal" href="ministerios.html"><img src="fotos/usadas/portada/v2-ministerios.jpg" srcset="fotos/usadas/ligeras/portada-v2-ministerios-480.webp 480w, fotos/usadas/ligeras/portada-v2-ministerios-800.webp 800w, fotos/usadas/ligeras/portada-v2-ministerios-1200.webp 1200w, fotos/usadas/ligeras/portada-v2-ministerios-1800.webp 1800w" sizes="(max-width:768px) 86vw, 33vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-hands-holding-circle"></i></span><span class="cm-txt"><strong>Ministerios</strong><small>Jóvenes, damas, caballeros, escuela bíblica y células, todos en un solo lugar.</small></span></a>
+      <a class="cm-tile reveal" href="misiones.html"><img src="fotos/usadas/portada/evangelismo-1.jpg" srcset="fotos/usadas/ligeras/portada-evangelismo-1-480.webp 480w, fotos/usadas/ligeras/portada-evangelismo-1-800.webp 800w, fotos/usadas/ligeras/portada-evangelismo-1-1200.webp 1200w, fotos/usadas/ligeras/portada-evangelismo-1-1800.webp 1800w" sizes="(max-width:768px) 92vw, 35vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-earth-americas"></i></span><span class="cm-txt"><strong>Misiones</strong><small>Evangelismo en las calles de Milagro y viajes misioneros.</small></span></a>
+      <a class="cm-tile reveal" href="#anuncios"><img src="fotos/usadas/facebook/fb-064.jpg" srcset="fotos/usadas/ligeras/facebook-fb-064-480.webp 480w, fotos/usadas/ligeras/facebook-fb-064-800.webp 800w, fotos/usadas/ligeras/facebook-fb-064-1200.webp 1200w, fotos/usadas/ligeras/facebook-fb-064-1400.webp 1400w" sizes="(max-width:768px) 86vw, 33vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-bullhorn"></i></span><span class="cm-txt"><strong>Anuncios importantes</strong><small>Lo que no te puedes perder en las próximas semanas.</small></span></a>
+      <a class="cm-tile reveal" href="#novedades"><img src="fotos/usadas/facebook/fb-157.jpg" srcset="fotos/usadas/ligeras/facebook-fb-157-480.webp 480w, fotos/usadas/ligeras/facebook-fb-157-800.webp 800w, fotos/usadas/ligeras/facebook-fb-157-1124.webp 1124w" sizes="(max-width:768px) 47vw, 25vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-bolt"></i></span><span class="cm-txt"><strong>Novedades</strong><small>Lo más reciente de nuestra iglesia.</small></span></a>
+      <a class="cm-tile reveal" href="alabanzas.html"><img src="fotos/usadas/portada/v2-alabanza.jpg" srcset="fotos/usadas/ligeras/portada-v2-alabanza-480.webp 480w, fotos/usadas/ligeras/portada-v2-alabanza-800.webp 800w, fotos/usadas/ligeras/portada-v2-alabanza-1000.webp 1000w" sizes="(max-width:768px) 86vw, 33vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-music"></i></span><span class="cm-txt"><strong>Alabanzas e himnos</strong><small>Listas para adorar, letras de himnos y danza.</small></span></a>
+      <a class="cm-tile reveal" href="podcast.html"><img src="fotos/usadas/eventos/podcast.jpg" srcset="fotos/usadas/ligeras/eventos-podcast-480.webp 480w, fotos/usadas/ligeras/eventos-podcast-600.webp 600w" sizes="(max-width:768px) 47vw, 25vw" alt="" loading="lazy"><span class="cm-ico"><i class="fa-solid fa-podcast"></i></span><span class="cm-txt"><strong>Podcast</strong><small>Conversaciones de fe para escuchar donde estés.</small></span></a>
     </div>
   </div>
 </section>
@@ -140,7 +142,7 @@
       <div class="ad-reel" data-ad-reel>
         <article class="ad-card reveal" data-fin="2027-01-03T13:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Santa Cena">
-            <img src="fotos/usadas/anuncios/santa-cena.jpg" alt="Afiche: Santa Cena, domingo 3 de enero de 2027 · 10:00 AM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/santa-cena.jpg" srcset="fotos/usadas/ligeras/anuncios-santa-cena-480.webp 480w, fotos/usadas/ligeras/anuncios-santa-cena-800.webp 800w, fotos/usadas/ligeras/anuncios-santa-cena-1280.webp 1280w" sizes="(max-width:768px) 88vw, 26vw" alt="Afiche: Santa Cena, domingo 3 de enero de 2027 · 10:00 AM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -158,7 +160,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-03T16:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Tiempo de Ayuno">
-            <img src="fotos/usadas/anuncios/ayuno.jpg" alt="Afiche: Tiempo de Ayuno, domingo 3 de enero de 2027 · 1:00 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/ayuno.jpg" srcset="fotos/usadas/ligeras/anuncios-ayuno-480.webp 480w, fotos/usadas/ligeras/anuncios-ayuno-800.webp 800w, fotos/usadas/ligeras/anuncios-ayuno-1280.webp 1280w" sizes="(max-width:768px) 88vw, 26vw" alt="Afiche: Tiempo de Ayuno, domingo 3 de enero de 2027 · 1:00 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -176,7 +178,7 @@
         </article>
         <article class="ad-card reveal" data-fin="2027-01-05T22:00:00-05:00">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Culto de Damas">
-            <img src="fotos/usadas/anuncios/culto-damas.jpg" alt="Afiche: Culto de Damas, martes 5 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/culto-damas.jpg" srcset="fotos/usadas/ligeras/anuncios-culto-damas-480.webp 480w, fotos/usadas/ligeras/anuncios-culto-damas-800.webp 800w, fotos/usadas/ligeras/anuncios-culto-damas-1280.webp 1280w" sizes="(max-width:768px) 88vw, 26vw" alt="Afiche: Culto de Damas, martes 5 de enero de 2027 · 7:30 PM" loading="lazy" width="1280" height="720">
             <span class="ad-zoom"><i class="fa-solid fa-expand"></i></span>
           </button>
           <div class="ad-body">
@@ -199,7 +201,7 @@
       <div class="ad-soon-grid">
         <article class="ad-card ad-soon-card reveal">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Vigilia: Familias en la Brecha">
-            <img src="fotos/usadas/anuncios/vigilia-2027.jpg" alt="Afiche: Vigilia: Familias en la Brecha, próximamente" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/vigilia-2027.jpg" srcset="fotos/usadas/ligeras/anuncios-vigilia-2027-480.webp 480w, fotos/usadas/ligeras/anuncios-vigilia-2027-800.webp 800w, fotos/usadas/ligeras/anuncios-vigilia-2027-1280.webp 1280w" sizes="(max-width:768px) 96vw, 25vw" alt="Afiche: Vigilia: Familias en la Brecha, próximamente" loading="lazy" width="1280" height="720">
           </button>
           <div class="ad-soon-body">
             <span class="ad-ribbon"><i class="fa-solid fa-hourglass-half"></i> Próximamente</span>
@@ -209,7 +211,7 @@
         </article>
         <article class="ad-card ad-soon-card reveal">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Semana Santa 2027">
-            <img src="fotos/usadas/anuncios/semana-santa-2027.jpg" alt="Afiche: Semana Santa 2027, próximamente" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/semana-santa-2027.jpg" srcset="fotos/usadas/ligeras/anuncios-semana-santa-2027-480.webp 480w, fotos/usadas/ligeras/anuncios-semana-santa-2027-800.webp 800w, fotos/usadas/ligeras/anuncios-semana-santa-2027-1280.webp 1280w" sizes="(max-width:768px) 96vw, 25vw" alt="Afiche: Semana Santa 2027, próximamente" loading="lazy" width="1280" height="720">
           </button>
           <div class="ad-soon-body">
             <span class="ad-ribbon"><i class="fa-solid fa-hourglass-half"></i> Próximamente</span>
@@ -219,7 +221,7 @@
         </article>
         <article class="ad-card ad-soon-card reveal">
           <button type="button" class="ad-media" data-ad-open aria-label="Ver anuncio completo: Concentración y Bautismo · Zona 5">
-            <img src="fotos/usadas/anuncios/zona5-bautismo.jpg" alt="Afiche: Concentración y Bautismo · Zona 5, próximamente" loading="lazy" width="1280" height="720">
+            <img src="fotos/usadas/anuncios/zona5-bautismo.jpg" srcset="fotos/usadas/ligeras/anuncios-zona5-bautismo-480.webp 480w, fotos/usadas/ligeras/anuncios-zona5-bautismo-800.webp 800w, fotos/usadas/ligeras/anuncios-zona5-bautismo-1280.webp 1280w" sizes="(max-width:768px) 96vw, 25vw" alt="Afiche: Concentración y Bautismo · Zona 5, próximamente" loading="lazy" width="1280" height="720">
           </button>
           <div class="ad-soon-body">
             <span class="ad-ribbon"><i class="fa-solid fa-hourglass-half"></i> Próximamente</span>
@@ -242,10 +244,10 @@
       
     </div>
     <div class="nv-cards">
-      <a class="nv-card reveal" href="index.html#reels"><img src="fotos/usadas/facebook/reels/993732700223650.jpg" alt="" loading="lazy"><span class="nv-body"><small>Aniversario</small><strong>Galilea cumplió ocho años</strong><span>Míralo en uno de los videos más vistos de nuestra página de Facebook.</span><em>Ver el video <i class="fa-solid fa-arrow-right"></i></em></span></a>
-      <a class="nv-card reveal" href="eventos.html#agenda"><img src="fotos/usadas/carrusel/comunidad-05.jpg" alt="" loading="lazy"><span class="nv-body"><small>Agenda</small><strong>Nueva agenda con recordatorios</strong><span>Elige un servicio, guárdalo en tu calendario y recibe el aviso antes de que empiece.</span><em>Abrir la agenda <i class="fa-solid fa-arrow-right"></i></em></span></a>
-      <a class="nv-card reveal" href="historia-cuadrangular.html"><img src="fotos/usadas/historia/templo.jpg" alt="" loading="lazy"><span class="nv-body"><small>Historia</small><strong>Conoce la historia cuadrangular</strong><span>De Los Ángeles en 1923 a Ecuador en 1956: así nació la familia de la que somos parte.</span><em>Leer la historia <i class="fa-solid fa-arrow-right"></i></em></span></a>
-      <a class="nv-card reveal" href="alabanzas.html"><img src="fotos/usadas/portada/v2-alabanza.jpg" alt="" loading="lazy"><span class="nv-body"><small>Música</small><strong>Alabanzas e himnos</strong><span>Listas de Spotify de la iglesia y letras de himnos para cantar en casa.</span><em>Escuchar <i class="fa-solid fa-arrow-right"></i></em></span></a>
+      <a class="nv-card reveal" href="index.html#reels"><img src="fotos/usadas/facebook/reels/993732700223650.jpg" srcset="fotos/usadas/ligeras/facebook-reels-993732700223650-480.webp 480w" sizes="(max-width:768px) 30vw, 12vw" alt="" loading="lazy"><span class="nv-body"><small>Aniversario</small><strong>Galilea cumplió ocho años</strong><span>Míralo en uno de los videos más vistos de nuestra página de Facebook.</span><em>Ver el video <i class="fa-solid fa-arrow-right"></i></em></span></a>
+      <a class="nv-card reveal" href="eventos.html#agenda"><img src="fotos/usadas/carrusel/comunidad-05.jpg" srcset="fotos/usadas/ligeras/carrusel-comunidad-05-480.webp 480w, fotos/usadas/ligeras/carrusel-comunidad-05-600.webp 600w" sizes="(max-width:768px) 40vw, 15vw" alt="" loading="lazy"><span class="nv-body"><small>Agenda</small><strong>Nueva agenda con recordatorios</strong><span>Elige un servicio, guárdalo en tu calendario y recibe el aviso antes de que empiece.</span><em>Abrir la agenda <i class="fa-solid fa-arrow-right"></i></em></span></a>
+      <a class="nv-card reveal" href="historia-cuadrangular.html"><img src="fotos/usadas/historia/templo.jpg" srcset="fotos/usadas/ligeras/historia-templo-480.webp 480w, fotos/usadas/ligeras/historia-templo-800.webp 800w, fotos/usadas/ligeras/historia-templo-1280.webp 1280w" sizes="(max-width:768px) 81vw, 22vw" alt="" loading="lazy"><span class="nv-body"><small>Historia</small><strong>Conoce la historia cuadrangular</strong><span>De Los Ángeles en 1923 a Ecuador en 1956: así nació la familia de la que somos parte.</span><em>Leer la historia <i class="fa-solid fa-arrow-right"></i></em></span></a>
+      <a class="nv-card reveal" href="alabanzas.html"><img src="fotos/usadas/portada/v2-alabanza.jpg" srcset="fotos/usadas/ligeras/portada-v2-alabanza-480.webp 480w, fotos/usadas/ligeras/portada-v2-alabanza-800.webp 800w, fotos/usadas/ligeras/portada-v2-alabanza-1000.webp 1000w" sizes="(max-width:768px) 86vw, 33vw" alt="" loading="lazy"><span class="nv-body"><small>Música</small><strong>Alabanzas e himnos</strong><span>Listas de Spotify de la iglesia y letras de himnos para cantar en casa.</span><em>Escuchar <i class="fa-solid fa-arrow-right"></i></em></span></a>
     </div>
   </div>
 </section>
@@ -255,7 +257,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo">
-          <img class="logo-img" src="img/logo-galilea.png" alt="Iglesia Cuadrangular Galilea">
+          <img class="logo-img" src="img/logo-galilea.webp" alt="Iglesia Cuadrangular Galilea">
         </a>
         <p>Un lugar para encontrarte con Dios, crecer en comunidad y descubrir tu propósito.</p>
         <div class="contact-social">
@@ -307,10 +309,10 @@
 
 <button class="to-top" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="js/agenda-datos.js?v=20261229k"></script>
-<script src="js/avisos.js?v=20261229k"></script>
-<script src="js/script.js?v=20261229k"></script>
-<script src="js/asistente.js?v=20261229k"></script>
+<script src="js/agenda-datos.js?v=20261229l"></script>
+<script src="js/avisos.js?v=20261229l"></script>
+<script src="js/script.js?v=20261229l"></script>
+<script src="js/asistente.js?v=20261229l"></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies (panel en dash.cloudflare.com > Web Analytics) -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92904d62217e499e9b56351bb9851f19"}'></script>
 </body>
